@@ -995,7 +995,7 @@ section {
 }
 
 .badge-marquee {
-  animation-duration: 38s;
+  animation-duration: 24s;
   gap: 1.5rem;
   padding-left: 1.5rem;
   align-items: center;
@@ -1053,6 +1053,133 @@ section {
 .cert-img:hover {
   transform: scale(1.05);
   border-color: var(--accent);
+}
+
+/* Expandable Compact List for Secondary Projects & Credentials */
+.more-list-box {
+  margin-top: 2rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--card-bg);
+  backdrop-filter: blur(10px);
+  overflow: hidden;
+  transition: border-color 0.25s ease;
+}
+
+.more-list-box[open] {
+  border-color: rgba(214, 84, 75, 0.35);
+}
+
+.more-list-box summary {
+  padding: 0.95rem 1.35rem;
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: var(--text-main);
+  cursor: pointer;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem;
+  list-style: none;
+  user-select: none;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.more-list-box summary:hover {
+  background: var(--hover-bg);
+  color: var(--accent);
+}
+
+.more-list-box summary::-webkit-details-marker {
+  display: none;
+}
+
+.more-list-box summary .dropdown-icon {
+  transition: transform 0.3s ease;
+  color: var(--accent);
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+}
+
+.more-list-box[open] summary .dropdown-icon {
+  transform: rotate(180deg);
+}
+
+.compact-item-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid var(--border);
+}
+
+.compact-list-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.9rem 1.35rem;
+  border-bottom: 1px solid var(--border);
+  transition: background-color 0.2s ease;
+}
+
+.compact-list-row:last-child {
+  border-bottom: none;
+}
+
+.compact-list-row:hover {
+  background: var(--hover-bg);
+}
+
+.compact-row-main {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  min-width: 0;
+}
+
+.compact-row-main strong {
+  font-size: 0.94rem;
+  font-weight: 600;
+  color: var(--text-main);
+}
+
+.compact-row-meta {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+.compact-row-desc {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  margin-top: 0.2rem;
+  line-height: 1.45;
+}
+
+.compact-row-links {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  flex-shrink: 0;
+}
+
+.compact-row-links a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--accent);
+  padding: 0.3rem 0.7rem;
+  border-radius: var(--radius-full);
+  border: 1px solid rgba(214, 84, 75, 0.3);
+  background: rgba(214, 84, 75, 0.08);
+  transition: all 0.2s ease;
+}
+
+.compact-row-links a:hover {
+  background: var(--accent);
+  color: #ffffff;
 }
 
 /* Background (Timeline) Section */
@@ -1385,7 +1512,12 @@ section {
 
   .cert-img { height: 180px; }
   .badge-tile { width: 175px; height: 122px; padding: 0.45rem; }
-  .badge-marquee { gap: 0.9rem; padding-left: 0.9rem; animation-duration: 30s; }
+  .badge-marquee { gap: 0.9rem; padding-left: 0.9rem; animation-duration: 20s; }
+
+  .more-list-box { margin-top: 1.35rem; }
+  .more-list-box summary { padding: 0.85rem 1rem; font-size: 0.86rem; }
+  .compact-list-row { flex-direction: column; align-items: flex-start; gap: 0.55rem; padding: 0.8rem 1rem; }
+  .compact-row-main strong { font-size: 0.88rem; }
 
   .timeline::after { left: 16px; }
   .timeline > .timeline-item::after { left: 8px; width: 14px; height: 14px; }

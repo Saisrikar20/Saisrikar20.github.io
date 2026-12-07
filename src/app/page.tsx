@@ -34,74 +34,87 @@ function getProjectIcon(slug: string): string {
   return 'code-2';
 }
 
-const VERIFIED_BADGES = [
+const ALL_BADGES = [
   {
     title: 'Snowflake Hands-On Essentials: Data Warehousing',
     issuer: 'Snowflake · Dec 2026',
     image: '/badges/snowflake-data-warehouse.png',
     url: '',
+    featured: true,
   },
   {
     title: 'Explore Generative AI with the Vertex AI Gemini API',
     issuer: 'Google Cloud · Nov 2026',
     image: '/badges/explore-generative-ai-with-the-vertex-ai-gemini-api-skill-badge.png',
     url: 'https://www.credly.com/badges/6de753fc-b888-4064-ae4c-26bfacdd44f5',
+    featured: true,
   },
   {
     title: 'Create Your First Gemini Enterprise Application',
     issuer: 'Google Cloud · Nov 2026',
     image: '/badges/create-your-first-gemini-enterprise-application.png',
     url: 'https://www.credly.com/badges/054b39e6-1fce-49f3-9113-2df975ee3321',
-  },
-  {
-    title: 'Develop AI-Powered Prototypes in Google AI Studio',
-    issuer: 'Google Cloud · Nov 2026',
-    image: '/badges/develop-ai-powered-prototypes-in-google-ai-studio.png',
-    url: 'https://www.credly.com/badges/5c5f0575-24f2-4901-89fa-4927f9accd5a',
-  },
-  {
-    title: 'Analyze Images with the Cloud Vision API',
-    issuer: 'Google Cloud · Nov 2026',
-    image: '/badges/analyze-images-with-the-cloud-vision-api-skill-badge.png',
-    url: 'https://www.credly.com/badges/bb57c311-df4c-463b-959a-5fbd548b1c4e',
-  },
-  {
-    title: 'Implement Speech and Language Solutions with Pre-trained APIs',
-    issuer: 'Google Cloud · Nov 2026',
-    image: '/badges/implement-speech-and-language-solutions-with-pre-trained-apis.png',
-    url: 'https://www.credly.com/badges/a92d6c8c-81f8-4b7f-a854-379a19aefd7a',
-  },
-  {
-    title: 'Using the Google Cloud Speech API',
-    issuer: 'Google Cloud · Nov 2026',
-    image: '/badges/using-the-google-cloud-speech-api.png',
-    url: 'https://www.credly.com/badges/4641d8c7-a8bd-473f-b644-992240251b2a',
-  },
-  {
-    title: 'Store, Process, and Manage Data on Google Cloud',
-    issuer: 'Google Cloud · Nov 2026',
-    image: '/badges/store-process-and-manage-data-on-google-cloud-console-skill-badge.png',
-    url: 'https://www.credly.com/badges/d3c60067-f5ee-495a-be28-7820c497bd7b',
-  },
-  {
-    title: 'Build a Website on Google Cloud',
-    issuer: 'Google Cloud · Nov 2026',
-    image: '/badges/build-a-website-on-google-cloud-skill-badge.png',
-    url: 'https://www.credly.com/badges/1e2a98d0-5f99-4cc7-aecb-96b265e87da2',
+    featured: true,
   },
   {
     title: 'Configure Service Accounts and IAM Roles for Google Cloud',
     issuer: 'Google Cloud · Nov 2026',
     image: '/badges/configure-service-accounts-and-iam-roles-for-google-cloud-skill-badge.png',
     url: 'https://www.credly.com/badges/2017f3b8-3913-4a3d-af0b-b1a07244d778',
+    featured: true,
+  },
+  {
+    title: 'Build a Website on Google Cloud',
+    issuer: 'Google Cloud · Nov 2026',
+    image: '/badges/build-a-website-on-google-cloud-skill-badge.png',
+    url: 'https://www.credly.com/badges/1e2a98d0-5f99-4cc7-aecb-96b265e87da2',
+    featured: true,
+  },
+  {
+    title: 'Develop AI-Powered Prototypes in Google AI Studio',
+    issuer: 'Google Cloud · Nov 2026',
+    image: '/badges/develop-ai-powered-prototypes-in-google-ai-studio.png',
+    url: 'https://www.credly.com/badges/5c5f0575-24f2-4901-89fa-4927f9accd5a',
+    featured: false,
+  },
+  {
+    title: 'Analyze Images with the Cloud Vision API',
+    issuer: 'Google Cloud · Nov 2026',
+    image: '/badges/analyze-images-with-the-cloud-vision-api-skill-badge.png',
+    url: 'https://www.credly.com/badges/bb57c311-df4c-463b-959a-5fbd548b1c4e',
+    featured: false,
+  },
+  {
+    title: 'Implement Speech and Language Solutions with Pre-trained APIs',
+    issuer: 'Google Cloud · Nov 2026',
+    image: '/badges/implement-speech-and-language-solutions-with-pre-trained-apis.png',
+    url: 'https://www.credly.com/badges/a92d6c8c-81f8-4b7f-a854-379a19aefd7a',
+    featured: false,
+  },
+  {
+    title: 'Using the Google Cloud Speech API',
+    issuer: 'Google Cloud · Nov 2026',
+    image: '/badges/using-the-google-cloud-speech-api.png',
+    url: 'https://www.credly.com/badges/4641d8c7-a8bd-473f-b644-992240251b2a',
+    featured: false,
+  },
+  {
+    title: 'Store, Process, and Manage Data on Google Cloud',
+    issuer: 'Google Cloud · Nov 2026',
+    image: '/badges/store-process-and-manage-data-on-google-cloud-console-skill-badge.png',
+    url: 'https://www.credly.com/badges/d3c60067-f5ee-495a-be28-7820c497bd7b',
+    featured: false,
   },
   {
     title: 'The Basics of Google Cloud Compute',
     issuer: 'Google Cloud · Nov 2026',
     image: '/badges/the-basics-of-google-cloud-compute-skill-badge.png',
     url: 'https://www.credly.com/badges/3da2ee04-c5ad-4f17-885d-32d8644aec5f',
+    featured: false,
   },
 ];
+
+const FEATURED_BADGES = ALL_BADGES.filter((b) => b.featured);
 
 function getSkillIcon(category: string): string {
   const c = category.toLowerCase();
@@ -123,6 +136,9 @@ export default async function HomePage() {
   ]);
 
   const featuredProjects = projects.filter((p) => p.entry.featured !== false).slice(0, 6);
+  const moreProjects = projects.filter((p) => !featuredProjects.some((fp) => fp.slug === p.slug));
+  const topCerts = certs.slice(0, 3);
+  const moreCerts = certs.slice(3);
 
   const heroEyebrow = settings?.heroEyebrow || 'AI/ML Associate @ DEVS REC · AI & Data Science';
   const heroHeading = settings?.heroHeading || "Hi, I'm Sai Srikar";
@@ -317,6 +333,38 @@ export default async function HomePage() {
                 </div>
               ))}
             </div>
+
+            {moreProjects.length > 0 && (
+              <details className="more-list-box">
+                <summary className="hover-target">
+                  <span>More Projects &amp; GitHub Repositories ({moreProjects.length})</span>
+                  <i data-lucide="chevron-down" className="dropdown-icon"></i>
+                </summary>
+                <ul className="compact-item-list">
+                  {moreProjects.map((p) => (
+                    <li key={p.slug} className="compact-list-row">
+                      <div className="compact-row-main">
+                        <strong>{p.entry.title}</strong>
+                        <span className="compact-row-meta">{p.entry.tagline || p.entry.techStack.slice(0, 3).join(' · ')}</span>
+                        <p className="compact-row-desc">{p.entry.description}</p>
+                      </div>
+                      <div className="compact-row-links">
+                        {p.entry.liveUrl && (
+                          <a href={p.entry.liveUrl} target="_blank" rel="noopener noreferrer" className="hover-target">
+                            Live <i data-lucide="external-link" style={{ width: 14, height: 14 }}></i>
+                          </a>
+                        )}
+                        {p.entry.sourceUrl && (
+                          <a href={p.entry.sourceUrl} target="_blank" rel="noopener noreferrer" className="hover-target">
+                            GitHub <i className="bx bxl-github" style={{ fontSize: 15 }}></i>
+                          </a>
+                        )}
+                      </div>
+                    </li>
+                  ))}
+                </ul>
+              </details>
+            )}
           </div>
         </section>
 
@@ -366,8 +414,8 @@ export default async function HomePage() {
                 <div className="learning-info">
                   <h4>Autonomous AI Agents</h4>
                   <p>
-                    LangGraph orchestration, 34-tool local runtime execution (Ultron OS), WSL2 vision/speech pipelines,
-                    and prompt-injection sandboxing.
+                    LangGraph orchestration, multi-step tool execution loops, local RAG memory, and prompt-injection
+                    sandboxing for agentic workflows.
                   </p>
                 </div>
               </div>
@@ -405,7 +453,7 @@ export default async function HomePage() {
               </a>
             </div>
             <div className="certs-top">
-              {certs.map((c) => {
+              {topCerts.map((c) => {
                 const url = c.entry.credentialUrl;
                 return url ? (
                   <a
@@ -445,7 +493,7 @@ export default async function HomePage() {
 
           <div className="marquee-container">
             <div className="marquee badge-marquee hover-target">
-              {[...VERIFIED_BADGES, ...VERIFIED_BADGES].map((badge, idx) =>
+              {[...FEATURED_BADGES, ...FEATURED_BADGES].map((badge, idx) =>
                 badge.url ? (
                   <a
                     key={`${badge.title}-${idx}`}
@@ -468,6 +516,49 @@ export default async function HomePage() {
                 )
               )}
             </div>
+          </div>
+
+          <div className="container">
+            <details className="more-list-box">
+              <summary className="hover-target">
+                <span>All Credentials &amp; Individual Credly Badges ({moreCerts.length + ALL_BADGES.length - 1})</span>
+                <i data-lucide="chevron-down" className="dropdown-icon"></i>
+              </summary>
+              <ul className="compact-item-list">
+                {moreCerts.map((c) => (
+                  <li key={c.slug} className="compact-list-row">
+                    <div className="compact-row-main">
+                      <strong>{c.entry.title}</strong>
+                      <span className="compact-row-meta">
+                        {c.entry.issuer} · {c.entry.date}
+                      </span>
+                    </div>
+                    {c.entry.credentialUrl && (
+                      <div className="compact-row-links">
+                        <a href={c.entry.credentialUrl} target="_blank" rel="noopener noreferrer" className="hover-target">
+                          Verify <i data-lucide="arrow-up-right" style={{ width: 14, height: 14 }}></i>
+                        </a>
+                      </div>
+                    )}
+                  </li>
+                ))}
+                {ALL_BADGES.slice(1).map((b) => (
+                  <li key={b.title} className="compact-list-row">
+                    <div className="compact-row-main">
+                      <strong>{b.title}</strong>
+                      <span className="compact-row-meta">{b.issuer}</span>
+                    </div>
+                    {b.url && (
+                      <div className="compact-row-links">
+                        <a href={b.url} target="_blank" rel="noopener noreferrer" className="hover-target">
+                          Credly <i data-lucide="arrow-up-right" style={{ width: 14, height: 14 }}></i>
+                        </a>
+                      </div>
+                    )}
+                  </li>
+                ))}
+              </ul>
+            </details>
           </div>
         </section>
 
@@ -492,8 +583,8 @@ export default async function HomePage() {
                   <h3 className="timeline-title">AI / ML Associate</h3>
                   <h4 className="timeline-subtitle">DEVS REC — Chennai, India</h4>
                   <p>
-                    Building and shipping production campus platforms including HackMentor AI, DEVs P2P, and the DEVs
-                    REC flagship platform while engineering prompt-injection guardrails and managing Git PR workflows.
+                    Building and shipping production campus platforms including HackMentor AI and the DEVs P2P
+                    learning platform while engineering prompt-injection guardrails and managing Git PR workflows.
                   </p>
                 </div>
               </div>
@@ -514,6 +605,38 @@ export default async function HomePage() {
                 </div>
               ))}
             </div>
+
+            {moreProjects.length > 0 && (
+              <details className="more-list-box">
+                <summary className="hover-target">
+                  <span>More Projects &amp; GitHub Repositories ({moreProjects.length})</span>
+                  <i data-lucide="chevron-down" className="dropdown-icon"></i>
+                </summary>
+                <ul className="compact-item-list">
+                  {moreProjects.map((p) => (
+                    <li key={p.slug} className="compact-list-row">
+                      <div className="compact-row-main">
+                        <strong>{p.entry.title}</strong>
+                        <span className="compact-row-meta">{p.entry.tagline || p.entry.techStack.slice(0, 3).join(' · ')}</span>
+                        <p className="compact-row-desc">{p.entry.description}</p>
+                      </div>
+                      <div className="compact-row-links">
+                        {p.entry.liveUrl && (
+                          <a href={p.entry.liveUrl} target="_blank" rel="noopener noreferrer" className="hover-target">
+                            Live <i data-lucide="external-link" style={{ width: 14, height: 14 }}></i>
+                          </a>
+                        )}
+                        {p.entry.sourceUrl && (
+                          <a href={p.entry.sourceUrl} target="_blank" rel="noopener noreferrer" className="hover-target">
+                            GitHub <i className="bx bxl-github" style={{ fontSize: 15 }}></i>
+                          </a>
+                        )}
+                      </div>
+                    </li>
+                  ))}
+                </ul>
+              </details>
+            )}
           </div>
         </section>
 

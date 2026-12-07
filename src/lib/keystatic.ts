@@ -18,20 +18,6 @@ export interface BlogPostItem {
 
 const DEFAULT_PROJECTS = [
   {
-    slug: 'ultron',
-    entry: {
-      title: 'Ultron OS',
-      description:
-        'Privacy-first local Windows AI assistant built with Ollama (hermes3:8b) and LangGraph, featuring 34 autonomous tools, persistent SQLite memory & workspace RAG, offline WSL2 Mirage screen vision, Whistle speech-to-text, Playwright navigation, and VoiceStudio TTS.',
-      tagline: 'Local AI Agent & HUD',
-      techStack: ['Python', 'LangGraph', 'Ollama', 'SQLite', 'Playwright', 'WSL2'],
-      liveUrl: '',
-      sourceUrl: 'https://github.com/Saisrikar20/ultron',
-      featured: true,
-      order: 1,
-    },
-  },
-  {
     slug: 'gamelap',
     entry: {
       title: 'GameLap',
@@ -42,7 +28,7 @@ const DEFAULT_PROJECTS = [
       liveUrl: '',
       sourceUrl: 'https://github.com/Saisrikar20/gamelap',
       featured: true,
-      order: 2,
+      order: 1,
     },
   },
   {
@@ -56,7 +42,7 @@ const DEFAULT_PROJECTS = [
       liveUrl: '',
       sourceUrl: 'https://github.com/Saisrikar20/DocMind',
       featured: true,
-      order: 3,
+      order: 2,
     },
   },
   {
@@ -70,7 +56,7 @@ const DEFAULT_PROJECTS = [
       liveUrl: '',
       sourceUrl: 'https://github.com/Saisrikar20/MailShield-AI',
       featured: true,
-      order: 4,
+      order: 3,
     },
   },
   {
@@ -84,7 +70,7 @@ const DEFAULT_PROJECTS = [
       liveUrl: '',
       sourceUrl: 'https://github.com/Saisrikar20',
       featured: true,
-      order: 5,
+      order: 4,
     },
   },
   {
@@ -98,21 +84,7 @@ const DEFAULT_PROJECTS = [
       liveUrl: 'https://learn.devsrec.com/',
       sourceUrl: 'https://github.com/Saisrikar20/DEVs-P2P',
       featured: true,
-      order: 6,
-    },
-  },
-  {
-    slug: 'devs-website',
-    entry: {
-      title: 'DEVs REC Flagship Platform',
-      description:
-        'Official flagship web platform for DEVS REC built with Next.js 15, Tailwind CSS v4, interactive React Bits WebGL animations, and a real-time no-code CMS Studio (/admin) for managing events, counters, and showcases.',
-      tagline: 'Fullstack Club Platform',
-      techStack: ['Next.js 15', 'TypeScript', 'Tailwind v4', 'React Bits', 'CMS Studio'],
-      liveUrl: '',
-      sourceUrl: 'https://github.com/Saisrikar20/DEVs-Website',
-      featured: false,
-      order: 7,
+      order: 5,
     },
   },
   {
@@ -125,8 +97,8 @@ const DEFAULT_PROJECTS = [
       techStack: ['Python', 'Librosa', 'Streamlit', 'Scikit-learn'],
       liveUrl: 'https://risonanza.streamlit.app/',
       sourceUrl: 'https://github.com/Saisrikar20',
-      featured: false,
-      order: 8,
+      featured: true,
+      order: 6,
     },
   },
   {
