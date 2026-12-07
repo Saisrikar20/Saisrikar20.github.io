@@ -13,7 +13,7 @@ const NAV_ITEMS: NavItem[] = [
   { label: 'Projects', href: '#projects' },
   { label: 'Skills', href: '#skills' },
   { label: 'Certificates', href: '#certificates' },
-  { label: 'Education', href: '#experience' },
+  { label: 'Experience', href: '#experience' },
   { label: 'Blog', href: '/blog' },
 ];
 

@@ -1,0 +1,13 @@
+title: GameLap
+description: Lightweight always-on-top system telemetry and media overlay engineered in native Rust (eframe/egui, NVML, sysinfo) and Python PySide6. Tracks CPU/GPU temperatures, live FPS, network ping, Spotify/browser media, and bottleneck diagnostics at <18 MB RAM and <0.2% CPU.
+tagline: Cross-Platform Rust Telemetry
+techStack:
+  - Rust
+  - egui
+  - NVML
+  - Python
+  - PySide6
+liveUrl: ''
+sourceUrl: https://github.com/Saisrikar20/gamelap
+featured: true
+order: 2

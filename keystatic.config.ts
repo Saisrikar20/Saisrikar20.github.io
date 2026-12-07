@@ -188,6 +188,7 @@ export default config({
         linkedinUrl: fields.text({ label: 'LinkedIn URL', defaultValue: 'https://www.linkedin.com/in/sai-srikar-b-54b1b8359/' }),
         xUrl: fields.text({ label: 'X URL', defaultValue: 'https://x.com/saisrikar07' }),
         instagramUrl: fields.text({ label: 'Instagram URL', defaultValue: 'https://www.instagram.com/__saisrikar__/' }),
+        credlyUrl: fields.text({ label: 'Credly URL', defaultValue: 'https://www.credly.com/users/sai-srikar-b.8692032b' }),
       },
     }),
 

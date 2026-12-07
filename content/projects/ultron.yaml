@@ -1,0 +1,14 @@
+title: Ultron OS
+description: Privacy-first local Windows AI assistant built with Ollama (hermes3:8b) and LangGraph, featuring 34 autonomous tools, persistent SQLite memory & workspace RAG, offline WSL2 Mirage screen vision, Whistle speech-to-text, Playwright navigation, and VoiceStudio TTS.
+tagline: Local AI Agent & HUD
+techStack:
+  - Python
+  - LangGraph
+  - Ollama
+  - SQLite
+  - Playwright
+  - WSL2
+liveUrl: ''
+sourceUrl: https://github.com/Saisrikar20/ultron
+featured: true
+order: 1

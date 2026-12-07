@@ -18,29 +18,29 @@ export interface BlogPostItem {
 
 const DEFAULT_PROJECTS = [
   {
-    slug: 'devs-p2p',
+    slug: 'ultron',
     entry: {
-      title: 'DEVs P2P',
+      title: 'Ultron OS',
       description:
-        'Open-source peer-to-peer technical learning platform for DEVS REC with structured roadmaps across 5 engineering domains, interactive 3D mentor directory, curated resource library, and local progress tracking.',
-      tagline: 'Web Platform & Community',
-      techStack: ['TypeScript', 'React 19', 'Tailwind v4', 'Three.js', 'DEVS REC'],
-      liveUrl: 'https://learn.devsrec.com/',
-      sourceUrl: 'https://github.com/Saisrikar20/DEVs-P2P',
+        'Privacy-first local Windows AI assistant built with Ollama (hermes3:8b) and LangGraph, featuring 34 autonomous tools, persistent SQLite memory & workspace RAG, offline WSL2 Mirage screen vision, Whistle speech-to-text, Playwright navigation, and VoiceStudio TTS.',
+      tagline: 'Local AI Agent & HUD',
+      techStack: ['Python', 'LangGraph', 'Ollama', 'SQLite', 'Playwright', 'WSL2'],
+      liveUrl: '',
+      sourceUrl: 'https://github.com/Saisrikar20/ultron',
       featured: true,
       order: 1,
     },
   },
   {
-    slug: 'hackmentor-ai',
+    slug: 'gamelap',
     entry: {
-      title: 'HackMentor AI',
+      title: 'GameLap',
       description:
-        'AI-powered evaluation engine accelerating hackathon scoring throughput by ~40% across 15+ judging panels. Engineered security guardrails blocking prompt injection attacks with 0 breaches across 30+ adversarial vectors.',
-      tagline: 'AI Security & Guardrails',
-      techStack: ['Python', 'AI Security', 'Prompt Defense', 'Guardrails', 'DEVS REC'],
+        'Lightweight always-on-top system telemetry and media overlay engineered in native Rust (eframe/egui, NVML, sysinfo) and Python PySide6. Tracks CPU/GPU temperatures, live FPS, network ping, Spotify/browser media, and bottleneck diagnostics at <18 MB RAM and <0.2% CPU.',
+      tagline: 'Cross-Platform Rust Telemetry',
+      techStack: ['Rust', 'egui', 'NVML', 'Python', 'PySide6'],
       liveUrl: '',
-      sourceUrl: 'https://github.com/Saisrikar20',
+      sourceUrl: 'https://github.com/Saisrikar20/gamelap',
       featured: true,
       order: 2,
     },
@@ -50,7 +50,7 @@ const DEFAULT_PROJECTS = [
     entry: {
       title: 'DocMind',
       description:
-        'Decoupled Document AI & local RAG platform ensuring 100% on-premises data isolation with sub-second retrieval. Adaptive dual-engine routing between Ollama and cloud APIs cuts inferencing costs by ~60%.',
+        'Decoupled Document AI & local RAG platform ensuring 100% on-premises data isolation with sub-second retrieval across complex PDFs via Docling layout parsing and ChromaDB. Adaptive dual-engine routing between Ollama and cloud APIs cuts inferencing costs by ~60%.',
       tagline: 'Offline Local RAG',
       techStack: ['Python', 'Docling', 'ChromaDB', 'RAG', 'Streamlit', 'PyTorch'],
       liveUrl: '',
@@ -64,13 +64,55 @@ const DEFAULT_PROJECTS = [
     entry: {
       title: 'MailShield AI',
       description:
-        'AI-powered email threat detection & forensic intelligence platform built for SIH 2026. Features an 8-stage security pipeline with deterministic threat scoring, IP geolocation, investigation graph visualization, and an AI Copilot for SOC analysts.',
-      tagline: 'Threat Detection & Forensics',
-      techStack: ['Python', 'FastAPI', 'React', 'OAuth 2.0', 'Forensics', 'SIH 2026'],
+        'Privacy-first, fully offline email triage & threat intelligence platform powered by a local dual-model Ollama ensemble (phi3 + mistral) and a custom RAG engine, containerized with Docker alongside an 8-stage security forensics pipeline.',
+      tagline: 'Offline Email AI & Forensics',
+      techStack: ['Python', 'Ollama', 'RAG', 'FastAPI', 'Docker', 'Forensics'],
       liveUrl: '',
       sourceUrl: 'https://github.com/Saisrikar20/MailShield-AI',
       featured: true,
       order: 4,
+    },
+  },
+  {
+    slug: 'hackmentor-ai',
+    entry: {
+      title: 'HackMentor AI',
+      description:
+        'AI-powered evaluation engine accelerating hackathon scoring throughput by ~40% across 15+ judging panels. Engineered security guardrails blocking prompt injection attacks with 0 breaches across 30+ adversarial vectors.',
+      tagline: 'AI Security & Guardrails',
+      techStack: ['Python', 'AI Security', 'Prompt Defense', 'Guardrails', 'DEVS REC'],
+      liveUrl: '',
+      sourceUrl: 'https://github.com/Saisrikar20',
+      featured: true,
+      order: 5,
+    },
+  },
+  {
+    slug: 'devs-p2p',
+    entry: {
+      title: 'DEVs P2P',
+      description:
+        'Open-source peer-to-peer technical learning platform for DEVS REC with structured roadmaps across 5 engineering domains, interactive 3D mentor directory, curated resource library, and local progress tracking.',
+      tagline: 'Web Platform & Community',
+      techStack: ['TypeScript', 'React 19', 'Tailwind v4', 'Three.js', 'DEVS REC'],
+      liveUrl: 'https://learn.devsrec.com/',
+      sourceUrl: 'https://github.com/Saisrikar20/DEVs-P2P',
+      featured: true,
+      order: 6,
+    },
+  },
+  {
+    slug: 'devs-website',
+    entry: {
+      title: 'DEVs REC Flagship Platform',
+      description:
+        'Official flagship web platform for DEVS REC built with Next.js 15, Tailwind CSS v4, interactive React Bits WebGL animations, and a real-time no-code CMS Studio (/admin) for managing events, counters, and showcases.',
+      tagline: 'Fullstack Club Platform',
+      techStack: ['Next.js 15', 'TypeScript', 'Tailwind v4', 'React Bits', 'CMS Studio'],
+      liveUrl: '',
+      sourceUrl: 'https://github.com/Saisrikar20/DEVs-Website',
+      featured: false,
+      order: 7,
     },
   },
   {
@@ -83,22 +125,22 @@ const DEFAULT_PROJECTS = [
       techStack: ['Python', 'Librosa', 'Streamlit', 'Scikit-learn'],
       liveUrl: 'https://risonanza.streamlit.app/',
       sourceUrl: 'https://github.com/Saisrikar20',
-      featured: true,
-      order: 5,
+      featured: false,
+      order: 8,
     },
   },
   {
     slug: 'ml-projects-portfolio',
     entry: {
-      title: 'ML Pipelines Portfolio',
+      title: 'ML Pipelines & TensorTonic Lab',
       description:
-        'First-principles ML implementations: Sonar rock-vs-mine classifier (90.5% test accuracy) and Pima diabetes prediction with strict zero data-leakage cross-validation pipelines.',
+        'First-principles ML implementations: Sonar rock-vs-mine classifier (90.5% test accuracy), Pima diabetes cross-validation pipelines, and verified NumPy-from-scratch deep learning solutions on TensorTonic.',
       tagline: 'First-Principles ML',
-      techStack: ['Python', 'Scikit-learn', 'ML Pipelines', 'SVM', 'GridSearchCV'],
-      liveUrl: '',
+      techStack: ['Python', 'NumPy', 'Scikit-learn', 'ML Pipelines', 'SVM', 'TensorTonic'],
+      liveUrl: 'https://github.com/Saisrikar20/TensorTonic-Solutions',
       sourceUrl: 'https://github.com/Saisrikar20/ml-projects-portfolio',
-      featured: true,
-      order: 6,
+      featured: false,
+      order: 9,
     },
   },
 ];
@@ -108,7 +150,7 @@ const DEFAULT_SKILLS = [
     slug: 'languages',
     entry: {
       category: 'Languages',
-      skills: ['Python', 'TypeScript', 'Java', 'C', 'SQL', 'PL/SQL'],
+      skills: ['Python', 'Rust', 'TypeScript', 'Java', 'C', 'SQL', 'PL/SQL'],
       order: 1,
     },
   },
@@ -123,13 +165,15 @@ const DEFAULT_SKILLS = [
         'Flask',
         'Streamlit',
         'Tailwind CSS',
+        'PyTorch',
         'Scikit-learn',
+        'LangChain',
+        'LangGraph',
         'Librosa',
         'NumPy',
         'Pandas',
+        'Polars',
         'Matplotlib',
-        'LangChain',
-        'PyTorch',
       ],
       order: 2,
     },
@@ -137,16 +181,40 @@ const DEFAULT_SKILLS = [
   {
     slug: 'security',
     entry: {
-      category: 'Security',
-      skills: ['Metasploit', 'Kali Linux', 'Wireshark', 'Nmap', 'Prompt Defense', 'Air-Gapped RAG'],
+      category: 'Security & Cloud',
+      skills: [
+        'Google Cloud (IAM & Compute)',
+        'Vertex AI & Gemini API',
+        'Prompt Defense',
+        'Air-Gapped RAG',
+        'Metasploit',
+        'Kali Linux',
+        'Wireshark',
+        'Nmap',
+      ],
       order: 3,
     },
   },
   {
     slug: 'tools',
     entry: {
-      category: 'Tools & Databases',
-      skills: ['PostgreSQL', 'SQLite', 'Git', 'GitHub', 'Docker', 'Ollama', 'ChromaDB', 'Bash', 'VirtualBox', 'Linux', 'VS Code'],
+      category: 'Tools & Data Platforms',
+      skills: [
+        'Snowflake',
+        'PostgreSQL',
+        'SQLite',
+        'ChromaDB',
+        'Ollama',
+        'Docling',
+        'Docker',
+        'Playwright',
+        'Git',
+        'GitHub',
+        'Bash',
+        'VirtualBox',
+        'Linux',
+        'VS Code',
+      ],
       order: 4,
     },
   },
@@ -181,8 +249,8 @@ const DEFAULT_EDUCATION = [
     slug: 'cbse-class-10',
     entry: {
       degree: 'Secondary Education (CBSE Class 10)',
-      institution: 'Central Board of Secondary Education',
-      period: '2023',
+      institution: 'Velammal New Gen School, Madhavaram (CBSE)',
+      period: '2017 – 2023',
       score: '457/500 (91.4%)',
       description:
         'Scored 457/500 with solid foundational mastery in science, mathematics, and analytical problem-solving.',
@@ -193,14 +261,39 @@ const DEFAULT_EDUCATION = [
 
 const DEFAULT_CERTS = [
   {
+    slug: 'snowflake-data-warehousing',
+    entry: {
+      title: 'Hands-On Essentials: Data Warehousing Workshop',
+      issuer: 'Snowflake',
+      date: 'Dec 2026',
+      description:
+        'Snowflake databases, compute warehouses, external stages, COPY INTO ingestion, and semi-structured JSON querying with SQL.',
+      credentialUrl: '',
+      order: 1,
+    },
+  },
+  {
+    slug: 'google-cloud-badges',
+    entry: {
+      title: 'Google Cloud GenAI, Vertex AI & Cloud Skill Badges (10x)',
+      issuer: 'Google Cloud / Credly',
+      date: 'Nov 2026',
+      description:
+        '10 verified Credly badges covering Vertex AI Gemini API, Gemini Enterprise Agents, AI Studio, Cloud Vision, Speech API, IAM Roles, Cloud Run, and Compute Engine.',
+      credentialUrl: 'https://www.credly.com/users/sai-srikar-b.8692032b',
+      order: 2,
+    },
+  },
+  {
     slug: 'google-cybersecurity',
     entry: {
       title: 'Google Cybersecurity Professional Certificate',
       issuer: 'Google / Coursera',
       date: 'Aug 2025',
-      description: 'Comprehensive network security, incident detection, SIEM tools, and defensive architecture.',
-      credentialUrl: '',
-      order: 1,
+      description:
+        'Comprehensive network security, incident detection, SIEM tools, Python security automation, and defensive architecture.',
+      credentialUrl: 'https://coursera.org/verify/professional-cert/0XWXRWJFNFPE',
+      order: 3,
     },
   },
   {
@@ -211,18 +304,18 @@ const DEFAULT_CERTS = [
       date: 'Oct 2025',
       description: 'Technical hackathon and engineering build sprint credential with Google developer platforms.',
       credentialUrl: '',
-      order: 2,
+      order: 4,
     },
   },
   {
     slug: 'ml-foundations-calculus',
     entry: {
       title: 'Machine Learning Foundations: Calculus',
-      issuer: 'DeepLearning.AI / Coursera',
-      date: 'Sep 2025',
+      issuer: 'LinkedIn Learning',
+      date: 'Nov 2025',
       description: 'Multivariable calculus, gradient descent optimization, and loss function landscapes for neural networks.',
       credentialUrl: '',
-      order: 3,
+      order: 5,
     },
   },
   {
@@ -233,7 +326,7 @@ const DEFAULT_CERTS = [
       date: 'Aug 2025',
       description: 'IP addressing, subnetting, TCP/IP protocol suite, network routing, and packet flow analysis.',
       credentialUrl: '',
-      order: 4,
+      order: 6,
     },
   },
 ];
@@ -323,12 +416,12 @@ export async function getAbout() {
   return {
     headline: 'About Me',
     paragraph1:
-      "I'm a B.Tech student specializing in AI & Data Science (Honours in Cybersecurity), curious about how intelligent systems learn, adapt, and scale. I build precise, efficient solutions grounded in strong technical fundamentals.",
+      "I'm a second-year B.Tech student in AI & Data Science (Cybersecurity Honours, SGPA 8.98) at Rajalakshmi Engineering College, Chennai, and an AI/ML Associate at DEVS REC. I test what I learn by shipping real software — from local LangGraph agents and decoupled RAG platforms to native Rust telemetry overlays.",
     paragraph2:
-      'Curious about the intersection of machine learning, cybersecurity, and intelligent software architecture — focused on building reliable, secure systems that perform dependably under real-world conditions.',
+      'Focused on the intersection of machine learning, systems engineering, and cybersecurity — designing privacy-first, deterministic AI infrastructure that runs locally without leaking data.',
     basedIn: 'Chennai, IN',
-    studying: 'AI & Data Science, Cybersecurity Honours',
-    focus: 'AI & Secure Systems',
+    studying: 'AI & Data Science, Cybersecurity Honours (SGPA 8.98)',
+    focus: 'Local AI Agents, RAG & Secure Systems',
   };
 }
 
@@ -340,14 +433,15 @@ export async function getSettings() {
     console.error('Error reading settings singleton from Keystatic:', err);
   }
   return {
-    heroEyebrow: 'AI & Data Science Student',
+    heroEyebrow: 'AI/ML Associate @ DEVS REC · AI & Data Science',
     heroHeading: "Hi, I'm Sai Srikar",
     heroSubtitle:
-      'AI & Data Science undergraduate with a specialization in Cybersecurity, focused on building intelligent and secure systems.',
+      'B.Tech AI & Data Science (Cybersecurity Honours) undergraduate building local AI agents, offline RAG platforms, cloud-data pipelines, and low-overhead systems.',
     email: 'saisrikarB@outlook.com',
     githubUrl: 'https://github.com/Saisrikar20',
     linkedinUrl: 'https://www.linkedin.com/in/sai-srikar-b-54b1b8359/',
     xUrl: 'https://x.com/saisrikar07',
     instagramUrl: 'https://www.instagram.com/__saisrikar__/',
+    credlyUrl: 'https://www.credly.com/users/sai-srikar-b.8692032b',
   };
 }

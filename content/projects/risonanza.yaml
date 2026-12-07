@@ -8,5 +8,5 @@ techStack:
   - Scikit-learn
 liveUrl: https://risonanza.streamlit.app/
 sourceUrl: https://github.com/Saisrikar20
-featured: true
-order: 5
+featured: false
+order: 8

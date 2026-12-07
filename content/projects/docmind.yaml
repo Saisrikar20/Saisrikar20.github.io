@@ -1,5 +1,5 @@
 title: DocMind
-description: Decoupled Document AI & local RAG platform ensuring 100% on-premises data isolation with sub-second retrieval. Adaptive dual-engine routing between Ollama and cloud APIs cuts inferencing costs by ~60%.
+description: Decoupled Document AI & local RAG platform ensuring 100% on-premises data isolation with sub-second retrieval across complex PDFs via Docling layout parsing and ChromaDB. Adaptive dual-engine routing between Ollama and cloud APIs cuts inferencing costs by ~60%.
 tagline: Offline Local RAG
 techStack:
   - Python

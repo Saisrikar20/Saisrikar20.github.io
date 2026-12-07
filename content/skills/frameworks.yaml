@@ -6,11 +6,13 @@ skills:
   - Flask
   - Streamlit
   - Tailwind CSS
+  - PyTorch
   - Scikit-learn
+  - LangChain
+  - LangGraph
   - Librosa
   - NumPy
   - Pandas
+  - Polars
   - Matplotlib
-  - LangChain
-  - PyTorch
 order: 2

@@ -1,6 +1,6 @@
 headline: About Me
-paragraph1: I'm a B.Tech student specializing in AI & Data Science (Honours in Cybersecurity), curious about how intelligent systems learn, adapt, and scale. I build precise, efficient solutions grounded in strong technical fundamentals.
-paragraph2: Curious about the intersection of machine learning, cybersecurity, and intelligent software architecture — focused on building reliable, secure systems that perform dependably under real-world conditions.
+paragraph1: I'm a second-year B.Tech student in AI & Data Science (Cybersecurity Honours, SGPA 8.98) at Rajalakshmi Engineering College, Chennai, and an AI/ML Associate at DEVS REC. I test what I learn by shipping real software — from local LangGraph agents and decoupled RAG platforms to native Rust telemetry overlays.
+paragraph2: Focused on the intersection of machine learning, systems engineering, and cybersecurity — designing privacy-first, deterministic AI infrastructure that runs locally without leaking data.
 basedIn: Chennai, IN
-studying: AI & Data Science, Cybersecurity Honours
-focus: AI & Secure Systems
+studying: AI & Data Science, Cybersecurity Honours (SGPA 8.98)
+focus: Local AI Agents, RAG & Secure Systems

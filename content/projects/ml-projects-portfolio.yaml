@@ -1,13 +1,14 @@
-title: ML Pipelines Portfolio
-description: "First-principles ML implementations: Sonar rock-vs-mine classifier (90.5% test accuracy) and Pima diabetes prediction with strict zero data-leakage cross-validation pipelines."
+title: ML Pipelines & TensorTonic Lab
+description: "First-principles ML implementations: Sonar rock-vs-mine classifier (90.5% test accuracy), Pima diabetes cross-validation pipelines, and verified NumPy-from-scratch deep learning solutions on TensorTonic."
 tagline: First-Principles ML
 techStack:
   - Python
+  - NumPy
   - Scikit-learn
   - ML Pipelines
   - SVM
-  - GridSearchCV
-liveUrl: ''
+  - TensorTonic
+liveUrl: https://github.com/Saisrikar20/TensorTonic-Solutions
 sourceUrl: https://github.com/Saisrikar20/ml-projects-portfolio
-featured: true
-order: 6
+featured: false
+order: 9

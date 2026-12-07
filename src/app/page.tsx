@@ -22,6 +22,9 @@ export const revalidate = 0; // Ensures immediate updates when Keystatic saves c
 
 function getProjectIcon(slug: string): string {
   const s = slug.toLowerCase();
+  if (s.includes('ultron')) return 'bot';
+  if (s.includes('gamelap')) return 'gauge';
+  if (s.includes('devs-website')) return 'globe';
   if (s.includes('devs') || s.includes('p2p')) return 'graduation-cap';
   if (s.includes('hackmentor') || s.includes('guardrail')) return 'shield-alert';
   if (s.includes('docmind') || s.includes('rag') || s.includes('doc')) return 'file-text';
@@ -30,6 +33,75 @@ function getProjectIcon(slug: string): string {
   if (s.includes('ml') || s.includes('pipeline')) return 'brain';
   return 'code-2';
 }
+
+const VERIFIED_BADGES = [
+  {
+    title: 'Snowflake Hands-On Essentials: Data Warehousing',
+    issuer: 'Snowflake · Dec 2026',
+    image: '/badges/snowflake-data-warehouse.png',
+    url: '',
+  },
+  {
+    title: 'Explore Generative AI with the Vertex AI Gemini API',
+    issuer: 'Google Cloud · Nov 2026',
+    image: '/badges/explore-generative-ai-with-the-vertex-ai-gemini-api-skill-badge.png',
+    url: 'https://www.credly.com/badges/6de753fc-b888-4064-ae4c-26bfacdd44f5',
+  },
+  {
+    title: 'Create Your First Gemini Enterprise Application',
+    issuer: 'Google Cloud · Nov 2026',
+    image: '/badges/create-your-first-gemini-enterprise-application.png',
+    url: 'https://www.credly.com/badges/054b39e6-1fce-49f3-9113-2df975ee3321',
+  },
+  {
+    title: 'Develop AI-Powered Prototypes in Google AI Studio',
+    issuer: 'Google Cloud · Nov 2026',
+    image: '/badges/develop-ai-powered-prototypes-in-google-ai-studio.png',
+    url: 'https://www.credly.com/badges/5c5f0575-24f2-4901-89fa-4927f9accd5a',
+  },
+  {
+    title: 'Analyze Images with the Cloud Vision API',
+    issuer: 'Google Cloud · Nov 2026',
+    image: '/badges/analyze-images-with-the-cloud-vision-api-skill-badge.png',
+    url: 'https://www.credly.com/badges/bb57c311-df4c-463b-959a-5fbd548b1c4e',
+  },
+  {
+    title: 'Implement Speech and Language Solutions with Pre-trained APIs',
+    issuer: 'Google Cloud · Nov 2026',
+    image: '/badges/implement-speech-and-language-solutions-with-pre-trained-apis.png',
+    url: 'https://www.credly.com/badges/a92d6c8c-81f8-4b7f-a854-379a19aefd7a',
+  },
+  {
+    title: 'Using the Google Cloud Speech API',
+    issuer: 'Google Cloud · Nov 2026',
+    image: '/badges/using-the-google-cloud-speech-api.png',
+    url: 'https://www.credly.com/badges/4641d8c7-a8bd-473f-b644-992240251b2a',
+  },
+  {
+    title: 'Store, Process, and Manage Data on Google Cloud',
+    issuer: 'Google Cloud · Nov 2026',
+    image: '/badges/store-process-and-manage-data-on-google-cloud-console-skill-badge.png',
+    url: 'https://www.credly.com/badges/d3c60067-f5ee-495a-be28-7820c497bd7b',
+  },
+  {
+    title: 'Build a Website on Google Cloud',
+    issuer: 'Google Cloud · Nov 2026',
+    image: '/badges/build-a-website-on-google-cloud-skill-badge.png',
+    url: 'https://www.credly.com/badges/1e2a98d0-5f99-4cc7-aecb-96b265e87da2',
+  },
+  {
+    title: 'Configure Service Accounts and IAM Roles for Google Cloud',
+    issuer: 'Google Cloud · Nov 2026',
+    image: '/badges/configure-service-accounts-and-iam-roles-for-google-cloud-skill-badge.png',
+    url: 'https://www.credly.com/badges/2017f3b8-3913-4a3d-af0b-b1a07244d778',
+  },
+  {
+    title: 'The Basics of Google Cloud Compute',
+    issuer: 'Google Cloud · Nov 2026',
+    image: '/badges/the-basics-of-google-cloud-compute-skill-badge.png',
+    url: 'https://www.credly.com/badges/3da2ee04-c5ad-4f17-885d-32d8644aec5f',
+  },
+];
 
 function getSkillIcon(category: string): string {
   const c = category.toLowerCase();
@@ -50,7 +122,9 @@ export default async function HomePage() {
     getSettings(),
   ]);
 
-  const heroEyebrow = settings?.heroEyebrow || 'AI & Data Science Student';
+  const featuredProjects = projects.filter((p) => p.entry.featured !== false).slice(0, 6);
+
+  const heroEyebrow = settings?.heroEyebrow || 'AI/ML Associate @ DEVS REC · AI & Data Science';
   const heroHeading = settings?.heroHeading || "Hi, I'm Sai Srikar";
   const heroSubtitle =
     settings?.heroSubtitle ||
@@ -72,6 +146,7 @@ export default async function HomePage() {
   const linkedinUrl = settings?.linkedinUrl || 'https://www.linkedin.com/in/sai-srikar-b-54b1b8359/';
   const xUrl = settings?.xUrl || 'https://x.com/saisrikar07';
   const instagramUrl = settings?.instagramUrl || 'https://www.instagram.com/__saisrikar__/';
+  const credlyUrl = settings?.credlyUrl || 'https://www.credly.com/users/sai-srikar-b.8692032b';
 
   return (
     <>
@@ -156,7 +231,7 @@ export default async function HomePage() {
           <div className="container">
             <h2 className="section-title">Selected Work</h2>
             <div className="projects-grid">
-              {projects.map((project) => (
+              {featuredProjects.map((project) => (
                 <div key={project.slug} className="project-card hover-target">
                   <div className="project-title">
                     <h3>{project.entry.title}</h3>
@@ -168,7 +243,7 @@ export default async function HomePage() {
                   {project.slug.includes('ml-projects') && (
                     <details className="subproject-dropdown">
                       <summary className="hover-target">
-                        <span>Explore Projects (2)</span>
+                        <span>Explore Projects (3)</span>
                         <i data-lucide="chevron-down" className="dropdown-icon"></i>
                       </summary>
                       <div className="subproject-content">
@@ -191,6 +266,16 @@ export default async function HomePage() {
                             Pima Indians dataset — sklearn pipeline work, fixed data leakage, correct StandardScaler
                             placement inside pipelines, StratifiedKFold CV, GridSearchCV over SVM hyperparameters (~77%
                             CV accuracy).
+                          </p>
+                        </div>
+                        <div className="subproject-item">
+                          <h5>
+                            <i data-lucide="sigma" style={{ width: 14, height: 14, color: 'var(--accent)' }}></i>{' '}
+                            TensorTonic ML from Scratch
+                          </h5>
+                          <p>
+                            Verified pure NumPy implementations of core ML/DL primitives (matrix operations, vectorized
+                            activations, numerical stability).
                           </p>
                         </div>
                       </div>
@@ -258,7 +343,7 @@ export default async function HomePage() {
             </div>
 
             {/* What I'm Learning Now */}
-            <h2 className="section-title" style={{ marginTop: '8rem' }}>
+            <h2 className="section-title learning-section-title">
               What I&apos;m Learning Now
             </h2>
             <div className="learning-grid">
@@ -267,10 +352,10 @@ export default async function HomePage() {
                   <i data-lucide="brain"></i>
                 </div>
                 <div className="learning-info">
-                  <h4>ML Theory Deep-Dive</h4>
+                  <h4>ML Theory &amp; From-Scratch NumPy</h4>
                   <p>
-                    Building instinctive understanding of core ML (linear regression mechanics, gradient descent,
-                    bias-variance tradeoff, cross-validation) through active recall, not memorization.
+                    Implementing core ML math in pure NumPy on TensorTonic alongside NeetCode 150 DSA — mastering the
+                    foundations beneath PyTorch and Scikit-learn.
                   </p>
                 </div>
               </div>
@@ -280,18 +365,21 @@ export default async function HomePage() {
                 </div>
                 <div className="learning-info">
                   <h4>Autonomous AI Agents</h4>
-                  <p>Multi-agent orchestration, tool execution loops, and secure runtime sandboxes for agentic workflows.</p>
+                  <p>
+                    LangGraph orchestration, 34-tool local runtime execution (Ultron OS), WSL2 vision/speech pipelines,
+                    and prompt-injection sandboxing.
+                  </p>
                 </div>
               </div>
               <div className="learning-card hover-target">
                 <div className="learning-icon pulse">
-                  <i data-lucide="cpu"></i>
+                  <i data-lucide="cloud"></i>
                 </div>
                 <div className="learning-info">
-                  <h4>AI Engineering</h4>
+                  <h4>Cloud AI &amp; Data Warehousing</h4>
                   <p>
-                    Working through the AI Engineering from Scratch curriculum, focused on agent engineering and AI
-                    safety/security topics.
+                    Vertex AI Gemini API multimodal workflows, Google Cloud IAM/Compute architecture, and Snowflake cloud
+                    data warehousing pipelines.
                   </p>
                 </div>
               </div>
@@ -302,109 +390,93 @@ export default async function HomePage() {
         {/* Credentials Section */}
         <section id="certificates">
           <div className="container">
-            <h2 className="section-title">Credentials</h2>
+            <div className="timeline-header" style={{ marginBottom: '2.5rem' }}>
+              <h2 className="section-title" style={{ marginBottom: 0 }}>
+                Credentials &amp; Badges
+              </h2>
+              <a
+                href={credlyUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn btn-outline hover-target"
+              >
+                Credly Profile (10 Badges){' '}
+                <i data-lucide="external-link" className="btn-icon" style={{ width: 16, height: 16 }}></i>
+              </a>
+            </div>
             <div className="certs-top">
-              {certs.map((c) => (
-                <div key={c.slug} className="cert-card">
-                  <div className="cert-icon">
-                    <i data-lucide="shield-check"></i>
+              {certs.map((c) => {
+                const url = c.entry.credentialUrl;
+                return url ? (
+                  <a
+                    key={c.slug}
+                    href={url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="cert-card cert-card-link hover-target"
+                  >
+                    <div className="cert-icon">
+                      <i data-lucide="shield-check"></i>
+                    </div>
+                    <div className="cert-info">
+                      <h4>{c.entry.title}</h4>
+                      <p>
+                        {c.entry.issuer}, {c.entry.date}
+                      </p>
+                    </div>
+                    <i data-lucide="arrow-up-right" className="cert-ext-icon"></i>
+                  </a>
+                ) : (
+                  <div key={c.slug} className="cert-card">
+                    <div className="cert-icon">
+                      <i data-lucide="shield-check"></i>
+                    </div>
+                    <div className="cert-info">
+                      <h4>{c.entry.title}</h4>
+                      <p>
+                        {c.entry.issuer}, {c.entry.date}
+                      </p>
+                    </div>
                   </div>
-                  <div className="cert-info">
-                    <h4>{c.entry.title}</h4>
-                    <p>
-                      {c.entry.issuer}, {c.entry.date}
-                    </p>
-                  </div>
-                </div>
-              ))}
+                );
+              })}
             </div>
           </div>
 
           <div className="marquee-container">
-            <div className="marquee hover-target">
-              <img
-                src="/certs/Screenshot%202026-04-19%20152548.png"
-                alt="Certification 2"
-                className="cert-img"
-                loading="lazy"
-              />
-              <img
-                src="/certs/Screenshot%202026-04-19%20152652.png"
-                alt="Certification 3"
-                className="cert-img"
-                loading="lazy"
-              />
-              <img
-                src="/certs/Screenshot%202026-04-19%20152916.png"
-                alt="Certification 4"
-                className="cert-img"
-                loading="lazy"
-              />
-              <img
-                src="/certs/Screenshot%202026-04-19%20152940.png"
-                alt="Certification 5"
-                className="cert-img"
-                loading="lazy"
-              />
-              <img
-                src="/certs/Screenshot%202026-04-19%20153417.png"
-                alt="Certification 6"
-                className="cert-img"
-                loading="lazy"
-              />
-              <img
-                src="/certs/Screenshot%202026-04-19%20153450.png"
-                alt="Certification 7"
-                className="cert-img"
-                loading="lazy"
-              />
-              {/* Duplicated for smooth infinite marquee */}
-              <img
-                src="/certs/Screenshot%202026-04-19%20152548.png"
-                alt="Certification 2"
-                className="cert-img"
-                loading="lazy"
-              />
-              <img
-                src="/certs/Screenshot%202026-04-19%20152652.png"
-                alt="Certification 3"
-                className="cert-img"
-                loading="lazy"
-              />
-              <img
-                src="/certs/Screenshot%202026-04-19%20152916.png"
-                alt="Certification 4"
-                className="cert-img"
-                loading="lazy"
-              />
-              <img
-                src="/certs/Screenshot%202026-04-19%20152940.png"
-                alt="Certification 5"
-                className="cert-img"
-                loading="lazy"
-              />
-              <img
-                src="/certs/Screenshot%202026-04-19%20153417.png"
-                alt="Certification 6"
-                className="cert-img"
-                loading="lazy"
-              />
-              <img
-                src="/certs/Screenshot%202026-04-19%20153450.png"
-                alt="Certification 7"
-                className="cert-img"
-                loading="lazy"
-              />
+            <div className="marquee badge-marquee hover-target">
+              {[...VERIFIED_BADGES, ...VERIFIED_BADGES].map((badge, idx) =>
+                badge.url ? (
+                  <a
+                    key={`${badge.title}-${idx}`}
+                    href={badge.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="badge-tile hover-target"
+                    title={`${badge.title} — ${badge.issuer}`}
+                  >
+                    <img src={badge.image} alt={badge.title} className="badge-img" loading="eager" />
+                  </a>
+                ) : (
+                  <div
+                    key={`${badge.title}-${idx}`}
+                    className="badge-tile"
+                    title={`${badge.title} — ${badge.issuer}`}
+                  >
+                    <img src={badge.image} alt={badge.title} className="badge-img" loading="eager" />
+                  </div>
+                )
+              )}
             </div>
           </div>
         </section>
 
-        {/* Education Timeline */}
+        {/* Experience & Education Timeline */}
         <section id="experience">
           <div className="container">
             <div className="timeline-header">
               <h2 className="section-title" style={{ marginBottom: 0 }}>
-                Education
+                Experience &amp; Education
               </h2>
               <a href="/resume.pdf" className="btn btn-primary hover-target" target="_blank">
                 Download Resume{' '}
@@ -413,8 +485,20 @@ export default async function HomePage() {
             </div>
 
             <div className="timeline">
+              <div className="timeline-item left">
+                <div className="timeline-content hover-target">
+                  <span className="timeline-badge badge-exp">EXPERIENCE</span>
+                  <div className="timeline-date">Aug 2026 – Present</div>
+                  <h3 className="timeline-title">AI / ML Associate</h3>
+                  <h4 className="timeline-subtitle">DEVS REC — Chennai, India</h4>
+                  <p>
+                    Building and shipping production campus platforms including HackMentor AI, DEVs P2P, and the DEVs
+                    REC flagship platform while engineering prompt-injection guardrails and managing Git PR workflows.
+                  </p>
+                </div>
+              </div>
               {education.map((item, idx) => (
-                <div key={item.slug} className={`timeline-item ${idx % 2 === 0 ? 'left' : 'right'}`}>
+                <div key={item.slug} className={`timeline-item ${(idx + 1) % 2 === 0 ? 'left' : 'right'}`}>
                   <div className="timeline-content hover-target">
                     <span className="timeline-badge badge-edu">EDUCATION</span>
                     <div className="timeline-date">{item.entry.period}</div>
@@ -484,6 +568,22 @@ export default async function HomePage() {
                     <div className="ql-text">
                       <h4>GitHub</h4>
                       <span>Explore my code</span>
+                    </div>
+                  </a>
+                )}
+                {credlyUrl && (
+                  <a
+                    href={credlyUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="quick-link-card hover-target"
+                  >
+                    <div className="ql-icon">
+                      <i data-lucide="award"></i>
+                    </div>
+                    <div className="ql-text">
+                      <h4>Credly</h4>
+                      <span>10 Cloud Badges</span>
                     </div>
                   </a>
                 )}

@@ -1,9 +1,11 @@
-category: Security
+category: Security & Cloud
 skills:
+  - Google Cloud (IAM & Compute)
+  - Vertex AI & Gemini API
+  - Prompt Defense
+  - Air-Gapped RAG
   - Metasploit
   - Kali Linux
   - Wireshark
   - Nmap
-  - Prompt Defense
-  - Air-Gapped RAG
 order: 3

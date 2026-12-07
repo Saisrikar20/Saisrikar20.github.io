@@ -1,12 +1,15 @@
-category: Tools & Databases
+category: Tools & Data Platforms
 skills:
+  - Snowflake
   - PostgreSQL
   - SQLite
+  - ChromaDB
+  - Ollama
+  - Docling
+  - Docker
+  - Playwright
   - Git
   - GitHub
-  - Docker
-  - Ollama
-  - ChromaDB
   - Bash
   - VirtualBox
   - Linux
