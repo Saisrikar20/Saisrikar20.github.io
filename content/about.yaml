@@ -1,6 +1,4 @@
-headline: About Me
-paragraph1: I'm a second-year B.Tech student in AI & Data Science (Cybersecurity Honours, SGPA 8.98) at Rajalakshmi Engineering College, Chennai, and an AI/ML Associate at DEVS REC. I test what I learn by shipping real software — from local LangGraph agents and decoupled RAG platforms to native Rust telemetry overlays.
-paragraph2: Focused on the intersection of machine learning, systems engineering, and cybersecurity — designing privacy-first, deterministic AI infrastructure that runs locally without leaking data.
-basedIn: Chennai, IN
-studying: AI & Data Science, Cybersecurity Honours (SGPA 8.98)
-focus: Local AI Agents, RAG & Secure Systems
+headline: About
+paragraph1: I study AI and Data Science at Rajalakshmi Engineering College in Chennai, with honours in cybersecurity. At DEVS REC, the college technical club, I work as an AI/ML Associate on tools for students.
+paragraph2: I like to know what happens underneath. One early model of mine scored 100% on its test set. The cause was data leakage, and the project's README explains how I found and fixed it. I'm working toward a Master's in AI Security Engineering.
+learning: Machine learning from scratch in NumPy, NeetCode 150 DSA, AI agents with LangGraph, TryHackMe labs, Google Cloud and Snowflake

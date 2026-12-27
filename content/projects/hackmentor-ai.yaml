@@ -1,13 +1,14 @@
 title: HackMentor AI
-description: AI-powered evaluation engine accelerating hackathon scoring throughput by ~40% across 15+ judging panels. Engineered security guardrails blocking prompt injection attacks with 0 breaches across 30+ adversarial vectors.
-tagline: AI Security & Guardrails
+description: An evaluation workspace built with the DEVS REC team. Submissions pass file checks and a prompt-injection scan before the model sees them, and the model has to answer in a fixed schema.
+tagline: Evaluation & prompt defence
 techStack:
   - Python
-  - AI Security
-  - Prompt Defense
-  - Guardrails
-  - DEVS REC
+  - FastAPI
+  - Next.js
+  - Pydantic
+  - Prompt injection defence
+  - LLM integration
 liveUrl: ''
-sourceUrl: https://github.com/Saisrikar20
+sourceUrl: ''
 featured: true
-order: 4
+order: 3

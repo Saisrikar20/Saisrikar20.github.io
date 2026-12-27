@@ -1,8 +1,15 @@
 import { NextResponse } from 'next/server';
-import { verifyPassword } from '@/lib/auth';
+import { adminConfigured, verifyPassword } from '@/lib/auth';
 
 export async function POST(request: Request) {
   try {
+    if (!adminConfigured()) {
+      return NextResponse.json(
+        { error: 'Admin is locked: ADMIN_PASSWORD is not set on the server.' },
+        { status: 503 }
+      );
+    }
+
     const { password } = await request.json();
 
     if (!password || typeof password !== 'string') {

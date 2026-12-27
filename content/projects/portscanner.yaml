@@ -1,11 +1,11 @@
 title: Multithreaded PortScanner
-description: Lightweight multithreaded TCP port scanner in Python using socket, threading, and colorama for fast open/closed/filtered port discovery.
-tagline: Network Security Tooling
+description: A small scanner written directly on Python sockets, one thread per port, with a lock so the output stays readable.
+tagline: Network tooling
 techStack:
   - Python
   - Sockets
-  - Multithreading
+  - Threading
 liveUrl: ''
 sourceUrl: https://github.com/Saisrikar20/PortScanner
 featured: false
-order: 10
+order: 8

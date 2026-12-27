@@ -1,0 +1,10 @@
+title: Optimization Techniques for AI
+description: Jupyter notebook explorations of optimization algorithms and techniques used for training AI and machine learning models.
+tagline: AI optimization notebooks
+techStack:
+  - Python
+  - Jupyter Notebook
+liveUrl: ''
+sourceUrl: https://github.com/Saisrikar20/optimization-techniques-for-ai
+featured: false
+order: 11

@@ -104,6 +104,34 @@ export default config({
       },
     }),
 
+    // 3a. Moving certificate badges
+    badges: collection({
+      label: 'Certificate badges (moving row)',
+      slugField: 'title',
+      path: 'content/badges/*',
+      schema: {
+        title: fields.slug({ name: { label: 'Title' } }),
+        issuer: fields.text({ label: 'Issuer and date' }),
+        image: fields.image({ label: 'Badge picture', directory: 'public/badges', publicPath: '/badges/', validation: { isRequired: true } }),
+        url: fields.text({ label: 'Verification link (optional)' }),
+        order: fields.integer({ label: 'Display Order', defaultValue: 1 }),
+      },
+    }),
+
+    // 3b. Experience
+    experience: collection({
+      label: 'Experience',
+      slugField: 'role',
+      path: 'content/experience/*',
+      schema: {
+        role: fields.slug({ name: { label: 'Role' } }),
+        organisation: fields.text({ label: 'Organisation' }),
+        period: fields.text({ label: 'Time Period' }),
+        description: fields.text({ label: 'Description', multiline: true }),
+        order: fields.integer({ label: 'Display Order', defaultValue: 1 }),
+      },
+    }),
+
     // 4. Education & Background
     education: collection({
       label: 'Education & Academics',
@@ -210,9 +238,7 @@ export default config({
           defaultValue:
             'Curious about the intersection of machine learning, cybersecurity, and intelligent software architecture — focused on building reliable, secure systems that perform dependably under real-world conditions.',
         }),
-        basedIn: fields.text({ label: 'Based In Location', defaultValue: 'Chennai, IN' }),
-        studying: fields.text({ label: 'Studying', defaultValue: 'AI & Data Science, Cybersecurity Honours' }),
-        focus: fields.text({ label: 'Core Focus', defaultValue: 'AI & Secure Systems' }),
+        learning: fields.text({ label: 'Learning now (one line)' }),
       },
     }),
   },

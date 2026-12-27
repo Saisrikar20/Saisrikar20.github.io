@@ -1,12 +1,12 @@
 title: DEVs P2P
-description: Open-source peer-to-peer technical learning platform for DEVS REC with structured roadmaps across 5 engineering domains, interactive 3D mentor directory, curated resource library, and local progress tracking.
-tagline: Web Platform & Community
+description: A learning platform with roadmaps for five engineering tracks, topic checklists, a searchable resource library and a mentor directory. Progress stays in the reader’s own browser.
+tagline: Peer-to-peer learning platform
 techStack:
+  - React
   - TypeScript
-  - React 19
-  - Tailwind v4
-  - Three.js
-  - DEVS REC
+  - Tailwind CSS
+  - CSS 3D
+  - Vite
 liveUrl: https://learn.devsrec.com/
 sourceUrl: https://github.com/Saisrikar20/DEVs-P2P
 featured: true

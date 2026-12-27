@@ -1,14 +1,16 @@
 title: DocMind
-description: Decoupled Document AI & local RAG platform ensuring 100% on-premises data isolation with sub-second retrieval across complex PDFs via Docling layout parsing and ChromaDB. Adaptive dual-engine routing between Ollama and cloud APIs cuts inferencing costs by ~60%.
-tagline: Offline Local RAG
+description: A document question-answering app. Docling keeps the headings and tables, ChromaDB finds the relevant passages, and every answer shows the text it came from. Supports dual-engine local or cloud LLM routing (Ollama, NVIDIA NIM, OpenAI) so both embedding and generation can run locally.
+tagline: Document AI & local RAG
 techStack:
   - Python
+  - RAG
   - Docling
   - ChromaDB
-  - RAG
   - Streamlit
   - PyTorch
+  - Ollama
+  - SQLite
 liveUrl: ''
 sourceUrl: https://github.com/Saisrikar20/DocMind
 featured: true
-order: 2
+order: 1

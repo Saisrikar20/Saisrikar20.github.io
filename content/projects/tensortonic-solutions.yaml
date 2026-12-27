@@ -1,0 +1,11 @@
+title: TensorTonic Solutions
+description: Pure NumPy solutions to TensorTonic machine learning and deep learning problems, implementing core mathematical primitives from scratch.
+tagline: ML math from scratch
+techStack:
+  - Python
+  - NumPy
+  - Deep Learning
+liveUrl: ''
+sourceUrl: https://github.com/Saisrikar20/TensorTonic-Solutions
+featured: false
+order: 10

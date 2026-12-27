@@ -1,14 +1,13 @@
 title: MailShield AI
-description: Privacy-first, fully offline email triage & threat intelligence platform powered by a local dual-model Ollama ensemble (phi3 + mistral) and a custom RAG engine, containerized with Docker alongside an 8-stage security forensics pipeline.
-tagline: Offline Email AI & Forensics
+description: Email triage that runs fully offline on a local dual-model Ollama ensemble (phi3 + mistral). One model filters, a second checks whatever is left, and a RAG step shows them how similar mail was labelled before. When both vote, one “important” is enough.
+tagline: Privacy-first email intelligence
 techStack:
   - Python
+  - FastAPI
   - Ollama
   - RAG
-  - FastAPI
   - Docker
-  - Forensics
 liveUrl: ''
-sourceUrl: https://github.com/Saisrikar20/MailShield-AI
+sourceUrl: ''
 featured: true
-order: 3
+order: 2

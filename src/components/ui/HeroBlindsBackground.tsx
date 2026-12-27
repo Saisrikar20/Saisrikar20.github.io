@@ -25,23 +25,12 @@ export function HeroBlindsBackground() {
   }
 
   // Signature terracotta palette matched to site (#D6544B)
-  const darkColors = ['#D6544B', '#6E2520', '#2B1213', '#0E0E12'];
+  const darkColors = ['#D6544B', '#6E2520', '#2B1213', '#000000'];
   const lightColors = ['#D6544B', '#EE8E86', '#FCDAD6', '#F9FAFB'];
 
   return (
     <div
-      className="hero-blinds-wrapper"
-      style={{
-        position: 'absolute',
-        inset: 0,
-        width: '100%',
-        height: '100%',
-        overflow: 'hidden',
-        pointerEvents: 'none',
-        zIndex: 0,
-        opacity: isDark ? 0.45 : 0.35,
-        transition: 'opacity 0.5s ease',
-      }}
+      className="hero-live"
       aria-hidden="true"
     >
       <GradientBlinds
@@ -60,7 +49,7 @@ export function HeroBlindsBackground() {
         spotlightSoftness={1}
         spotlightOpacity={1}
         shineDirection="left"
-        lightColor={isDark ? '#FFB3AC' : '#FFFFFF'}
+        lightColor={isDark ? '#B23A30' : '#FFFFFF'}
         speed={1}
         perspective={0}
         gradientSpeed={0}

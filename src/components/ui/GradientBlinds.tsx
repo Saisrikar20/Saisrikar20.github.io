@@ -514,7 +514,7 @@ const GradientBlinds = ({
       const s = settingsRef.current;
       view.width = Math.max(1, container.clientWidth);
       view.height = Math.max(1, container.clientHeight);
-      view.ratio = Math.min(s.dpr || window.devicePixelRatio || 1, 2);
+      view.ratio = Math.min(s.dpr || window.devicePixelRatio || 1, 1.5);
       canvas.width = Math.max(1, Math.round(view.width * view.ratio));
       canvas.height = Math.max(1, Math.round(view.height * view.ratio));
       if (!light.ready) {
@@ -645,10 +645,10 @@ const GradientBlinds = ({
   return (
     <div
       ref={containerRef}
-      className={['relative h-full w-full overflow-hidden', className].filter(Boolean).join(' ')}
-      style={{ ...(!lightMode && mixBlendMode ? { mixBlendMode } : null), ...style }}
+      className={className}
+      style={{ position: 'relative', width: '100%', height: '100%', overflow: 'hidden', ...(!lightMode && mixBlendMode ? { mixBlendMode } : null), ...style }}
     >
-      <canvas ref={canvasRef} className="absolute inset-0 block h-full w-full" aria-hidden="true" />
+      <canvas ref={canvasRef} style={{ position: 'absolute', inset: 0, display: 'block', width: '100%', height: '100%' }} aria-hidden="true" />
     </div>
   );
 };

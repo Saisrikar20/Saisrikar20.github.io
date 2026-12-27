@@ -1,12 +1,13 @@
-title: Voice Emotion Recognition (Risonanza)
-description: Real-time speech emotion classifier with sub-300ms audio inference and ~85% accuracy across 6 emotional states. Built and deployed under 24-hour hackathon constraints with Librosa MFCC and Scikit-learn.
-tagline: Audio ML & Signal Processing
+title: Voice Emotion Recognition
+description: Risonanza is a hackathon team project that estimates emotion from a short voice clip. Librosa turns the audio into 125 features and a random forest sorts them into eight emotions. I built the interface.
+tagline: Audio machine learning
 techStack:
   - Python
   - Librosa
-  - Streamlit
+  - MFCC
   - Scikit-learn
+  - Streamlit
 liveUrl: https://risonanza.streamlit.app/
-sourceUrl: https://github.com/Saisrikar20
+sourceUrl: https://github.com/harishtpj/Risonanza
 featured: true
 order: 6

@@ -41,9 +41,17 @@ export async function POST(request: Request) {
             alreadySubscribed: true,
           });
         }
+        return NextResponse.json(
+          { error: 'The subscription could not be saved. Please try again later.' },
+          { status: 502 }
+        );
       }
     } else {
-      console.log(`[Newsletter Subscription] New subscriber: ${cleanEmail}`);
+      // Never report success for an address that was not stored.
+      return NextResponse.json(
+        { error: 'Newsletter signup is not available at the moment.' },
+        { status: 503 }
+      );
     }
 
     return NextResponse.json({

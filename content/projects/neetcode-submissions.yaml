@@ -1,0 +1,11 @@
+title: NeetCode 150 Submissions
+description: Documented Python solutions working systematically through the NeetCode 150 data structures and algorithms roadmap — focused on reasoning, not just final code.
+tagline: Algorithms & problem solving
+techStack:
+  - Python
+  - DSA
+  - NeetCode 150
+liveUrl: ''
+sourceUrl: https://github.com/Saisrikar20/neetcode-submissions
+featured: false
+order: 9
