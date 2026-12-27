@@ -1,14 +1,200 @@
 title: ML Pipelines & TensorTonic Lab
-description: "First-principles ML implementations: Sonar rock-vs-mine classifier (90.5% test accuracy), Pima diabetes cross-validation pipelines, and verified NumPy-from-scratch deep learning solutions on TensorTonic."
-tagline: First-Principles ML
+shortTitle: ML Pipelines
+hidden: false
+featured: false
+order: 7
+tagline: First-principles machine learning
+kind: classification
+problem: Get a score that is still true on data the model has never seen.
+description: Two classification pipelines on small public datasets, with every failed attempt written down, plus core operations implemented in NumPy on TensorTonic.
+searchText: Cross-validated classifiers for sonar and diabetes data, including the data leakage bug that faked a perfect score.
+categories:
+  - ai-ml
+  - data-science
+status: Open source
+role: Solo project
+challenge: The first model scored 100% on its test set, and the score was fake.
+fix: The search had seen the test rows. Fitted on training data only, the score fell to 90.5%.
+result: 83.1% cross-validated on sonar and 77.1% on diabetes, both reproduced from the code.
 techStack:
   - Python
   - NumPy
+  - Pandas
   - Scikit-learn
-  - ML Pipelines
-  - SVM
-  - TensorTonic
-liveUrl: https://github.com/Saisrikar20/TensorTonic-Solutions
+notMyCode: []
+liveUrl: ''
 sourceUrl: https://github.com/Saisrikar20/ml-projects-portfolio
-featured: false
-order: 9
+drawing: attempts
+picture:
+  alt: ''
+  caption: ''
+caseStudy:
+  role: ''
+  problem: On a small dataset it is easy to get a good score for a bad reason. The sonar set has 208 samples and 60 features. The diabetes set records missing measurements as zero.
+  why: To build the full pipeline by hand, hit real problems, fix them and write down what happened. Bugs such as data leakage are the main learning material here.
+  architecture: Everything that learns from data sits inside one Scikit-learn pipeline. During cross-validation each step is fitted on the training folds only, then applied to the fold held back.
+  steps:
+    - name: Clean
+      detail: In the diabetes data, impossible zeros such as a blood pressure of 0 become missing values, filled with the median.
+    - name: Split
+      detail: For sonar, 20% of the rows are set aside with the class balance kept.
+    - name: Search
+      detail: Grid search tries each setting with five-fold cross-validation.
+    - name: Judge
+      detail: The cross-validated score is the one to trust. The test score is a single draw.
+  diagram:
+    alt: Pipeline for the sonar project. Raw data is split. The training part goes into a five-fold grid search over a pipeline of scaler and support vector machine. The test part goes only to the final evaluation.
+    caption: The sonar project. The test rows skip everything until the end.
+    nodes:
+      - id: raw
+        label: Raw data
+        note: 208 rows
+        column: 0
+        row: 0
+        kind: store
+      - id: split
+        label: Split
+        note: class balance kept
+        column: 1
+        row: 0
+        kind: guard
+      - id: scale
+        label: Scaler
+        note: fitted inside each fold
+        column: 2
+        row: 0
+        kind: plain
+      - id: svm
+        label: SVM
+        note: RBF kernel
+        column: 3
+        row: 0
+        kind: model
+      - id: grid
+        label: Grid search
+        note: 20 settings, 5 folds
+        column: 4
+        row: 0
+        kind: plain
+      - id: test
+        label: Test rows
+        note: 20%, untouched
+        column: 1
+        row: 1
+        kind: store
+      - id: eval
+        label: Evaluation
+        note: once
+        column: 4
+        row: 1
+        kind: plain
+    edges:
+      - from: raw
+        to: split
+        conditional: false
+      - from: split
+        to: scale
+        conditional: false
+      - from: scale
+        to: svm
+        conditional: false
+      - from: svm
+        to: grid
+        conditional: false
+      - from: split
+        to: test
+        conditional: false
+      - from: test
+        to: eval
+        conditional: false
+      - from: grid
+        to: eval
+        conditional: false
+  screenshot:
+    alt: ''
+    caption: ''
+  technologies:
+    - name: Scikit-learn
+      use: Pipelines, support vector machines, grid search
+    - name: Pandas
+      use: Cleaning and derived features
+    - name: NumPy
+      use: Arrays, and transpose and sigmoid written by hand on TensorTonic
+  challenges:
+    - title: A perfect score
+      challenge: The sonar model reached 100% on the test set. The grid search had been fitted on all the data, so it had already seen the answers.
+      solution: Fitted on the training split alone, the test score became 90.5%.
+      snippet:
+        title: The fix is one line, and the comment stayed in
+        file: 01-sonar-rock-vs-mine-prediction/sonar_prediction.py
+        url: https://github.com/Saisrikar20/ml-projects-portfolio/blob/af4995803a1b65f5e5f3808af5f50204d6499d42/01-sonar-rock-vs-mine-prediction/sonar_prediction.py#L23-L30
+        code: |-
+          pipeline = Pipeline([
+              ('scaler', StandardScaler()),
+              ('model',  SVC(kernel='rbf'))
+          ])
+
+          # Fix — fit only on training data
+          grid = GridSearchCV(pipeline, param_grid, cv=5, scoring='accuracy', n_jobs=-1)
+          grid.fit(x_train, y_train)
+    - title: Zeros that are not zero
+      challenge: Glucose, blood pressure and BMI contained zeros, which no living patient has.
+      solution: They are marked as missing before any features are derived, then filled inside the pipeline.
+      snippet:
+        title: ''
+        file: ''
+        url: ''
+        code: ''
+    - title: Scores that would not hold still
+      challenge: On the diabetes data, accuracy moved by about 4 points from fold to fold.
+      solution: Cross-validation replaced the single split as the number to report.
+      snippet:
+        title: ''
+        file: ''
+        url: ''
+        code: ''
+  decisions:
+    - title: A support vector machine for 208 rows
+      body: A random forest reached 100% on training data and 66.4% in cross-validation. The support vector machine did better once its two settings were tuned.
+      cost: It gives little insight into which frequencies matter.
+      snippet:
+        title: ''
+        file: ''
+        url: ''
+        code: ''
+    - title: Keep the simpler model
+      body: Gradient boosting looked like an upgrade for the diabetes data. It scored 75.5% against 76.6%, so it was dropped.
+      cost: My conclusion was that the size of the dataset sets the ceiling, whichever model is used.
+      snippet:
+        title: ''
+        file: ''
+        url: ''
+        code: ''
+    - title: Write down the failures
+      body: Each README lists every attempt, including the ones that got worse. The table on this page comes from there.
+      cost: The first number a reader sees may not be the best one.
+      snippet:
+        title: ''
+        file: ''
+        url: ''
+        code: ''
+  results:
+    summary: Two honest scores, and a record of how they were reached.
+    rows:
+      - label: Sonar, cross-validated
+        value: 83.1%
+        note: reproduced December 2026
+      - label: Sonar, test set
+        value: 90.5%
+        note: 42 samples, reproduced
+      - label: Diabetes, cross-validated
+        value: 77.1%
+        note: reproduced December 2026
+      - label: Diabetes, test set
+        value: 75.3%
+        note: from the README only
+    source: Project READMEs. “Reproduced” means the published script was run again and gave the same number.
+  limits:
+    - The gap between 83.1% and 90.5% on sonar mostly reflects a small test set.
+    - The published diabetes script runs cross-validation only, so its test score cannot be reproduced from the repository.
+    - These are learning projects on public data, not medical tools.

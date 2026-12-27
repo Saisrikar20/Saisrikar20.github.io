@@ -1,14 +1,248 @@
 title: DocMind
-description: Decoupled Document AI & local RAG platform ensuring 100% on-premises data isolation with sub-second retrieval across complex PDFs via Docling layout parsing and ChromaDB. Adaptive dual-engine routing between Ollama and cloud APIs cuts inferencing costs by ~60%.
-tagline: Offline Local RAG
+shortTitle: ''
+hidden: false
+featured: true
+order: 1
+tagline: Document AI & local RAG
+kind: document search
+problem: Ask questions of private documents without sending them to someone else’s server.
+description: A document question-answering app. Docling keeps the headings and tables, ChromaDB finds the relevant passages, and every answer shows the text it came from. The model that embeds and the model that answers are chosen separately, so both can run locally.
+searchText: Reads PDF, Word and PowerPoint documents, embeds the chunks, and answers questions with cited sources. Every step can run on local models.
+categories:
+  - ai-engineering
+  - ai-ml
+status: Open source
+role: Solo project
+challenge: Each embedding model produces vectors of a different length, and one index only holds one length.
+fix: Vectors now choose their own index by length, so models can be swapped freely.
+result: Four file types and three model providers, able to run offline. Accuracy is not benchmarked yet.
 techStack:
   - Python
+  - RAG
   - Docling
   - ChromaDB
-  - RAG
   - Streamlit
+  - PyTorch
+  - Ollama
+  - SQLite
+notMyCode:
   - PyTorch
 liveUrl: ''
 sourceUrl: https://github.com/Saisrikar20/DocMind
-featured: true
-order: 2
+drawing: lanes
+picture:
+  alt: ''
+  caption: ''
+caseStudy:
+  role: ''
+  problem: 'A document assistant is most useful on documents you should not upload, and a hosted service asks for exactly that. Plain text extraction adds a second problem: it flattens headings and tables, which carry much of the meaning.'
+  why: The goal was to run everything locally so no data leaks, send work to NVIDIA NIM or OpenAI when a larger model is needed, or mix the two. That only works if the model that embeds and the model that answers can change without affecting each other.
+  architecture: Two pipelines share one vector index. Ingestion turns a file into searchable chunks. Retrieval turns a question into an answer with sources. Each has its own model engine.
+  steps:
+    - name: Parse
+      detail: Docling converts the file to Markdown with its headings and tables. If that fails, a plain extractor for the file type takes over.
+    - name: Chunk
+      detail: A recursive splitter tries headings first, then paragraphs, lines, sentences and words.
+    - name: Embed
+      detail: The embedding engine turns each chunk into a vector. The vector’s length decides which collection it goes to.
+    - name: Retrieve
+      detail: The question is embedded the same way. ChromaDB returns the closest chunks by cosine distance, limited to the chosen document.
+    - name: Generate
+      detail: The generation engine answers from those chunks. They are shown below the answer with their similarity scores.
+  diagram:
+    alt: DocMind architecture. Upload goes to the Docling parser, with fallback extractors if it fails, then the Markdown chunker, the embedding engine and ChromaDB. A question is embedded, searched in ChromaDB, passed to the generation engine and returned as an answer with sources.
+    caption: One path starts at the file, the other at the question. The dashed path runs only when Docling fails.
+    nodes:
+      - id: file
+        label: File
+        note: PDF, DOCX, PPTX, HTML
+        column: 0
+        row: 0
+        kind: plain
+      - id: docling
+        label: Docling
+        note: layout and tables
+        column: 1
+        row: 0
+        kind: model
+      - id: fallback
+        label: Fallback
+        note: pypdf, python-docx and others
+        column: 1
+        row: 1
+        kind: plain
+      - id: chunk
+        label: Chunker
+        note: 1,000 characters, 150 overlap
+        column: 2
+        row: 0
+        kind: plain
+      - id: embed
+        label: Embedding engine
+        note: Ollama, NIM or OpenAI
+        column: 3
+        row: 0
+        kind: model
+      - id: chroma
+        label: ChromaDB
+        note: one collection per vector size
+        column: 4
+        row: 0
+        kind: store
+      - id: question
+        label: Question
+        note: ''
+        column: 2
+        row: 2
+        kind: plain
+      - id: embedq
+        label: Embed question
+        note: same engine as the file
+        column: 3
+        row: 2
+        kind: model
+      - id: search
+        label: Top matches
+        note: from this document only
+        column: 4
+        row: 2
+        kind: plain
+      - id: gen
+        label: Generation engine
+        note: Ollama, NIM or OpenAI
+        column: 5
+        row: 2
+        kind: model
+      - id: answer
+        label: Answer
+        note: with scored sources
+        column: 5
+        row: 1
+        kind: plain
+    edges:
+      - from: file
+        to: docling
+        conditional: false
+      - from: docling
+        to: chunk
+        conditional: false
+      - from: docling
+        to: fallback
+        conditional: true
+      - from: fallback
+        to: chunk
+        conditional: true
+      - from: chunk
+        to: embed
+        conditional: false
+      - from: embed
+        to: chroma
+        conditional: false
+      - from: chroma
+        to: search
+        conditional: false
+      - from: question
+        to: embedq
+        conditional: false
+      - from: embedq
+        to: search
+        conditional: false
+      - from: search
+        to: gen
+        conditional: false
+      - from: gen
+        to: answer
+        conditional: false
+  screenshot:
+    file: /images/projects/docmind/screenshot.webp
+    alt: 'DocMind showing a converted Word file: a heading, a results table with three rows and a section on data leakage, all with their structure kept'
+    caption: A Word file after conversion, running locally. The table is still a table when it reaches the chunker.
+  technologies:
+    - name: Docling
+      use: Document layout and table extraction
+    - name: ChromaDB
+      use: Vector index with cosine distance
+    - name: SQLite
+      use: Documents and chunk text
+    - name: Ollama
+      use: Local embedding and generation
+    - name: NVIDIA NIM, OpenAI
+      use: Optional cloud models
+    - name: Streamlit
+      use: Interface and streamed answers
+    - name: PyTorch
+      use: Needed by Docling’s parsing models. My own code does not call it
+  challenges:
+    - title: Vectors of different sizes
+      challenge: nomic-embed-text returns 768 numbers and text-embedding-3-small returns 1,536. A ChromaDB collection accepts one length only, so switching models would break a single index.
+      solution: Collections are named by dimension, and the vector picks its own collection when writing and when searching.
+      snippet:
+        title: The vector selects the collection
+        file: app/vectorstore.py
+        url: https://github.com/Saisrikar20/DocMind/blob/056faf22ba19b03a070e28843f062ec311f58c62/app/vectorstore.py#L213-L215
+        code: |-
+          query_vec = embedding_provider.embed_query(query_text)
+          embedding_dim = len(query_vec) if query_vec else 768
+          collection = get_collection(dim=embedding_dim)
+    - title: Windows blocked a dependency
+      challenge: On a machine with Windows application control, the policy blocked the compiled part of pandas, which Streamlit imports.
+      solution: The app registers a stand-in pandas module before Streamlit loads, and streams answers through its own function that never touches pandas.
+      snippet:
+        title: A stand-in module, registered before Streamlit is imported
+        file: main.py
+        url: https://github.com/Saisrikar20/DocMind/blob/056faf22ba19b03a070e28843f062ec311f58c62/main.py#L12-L23
+        code: |-
+          # Protective guard against Windows AppLocker policy blocking pandas._libs
+          class DummyPandas(types.ModuleType):
+              DataFrame = type('DataFrame', (), {})
+              Series = type('Series', (), {})
+              def __getattr__(self, name):
+                  if name in ('__file__', '__cached__', '__doc__'):
+                      return None
+                  return type(name, (object,), {})
+
+          sys.modules['pandas'] = DummyPandas('pandas')
+  decisions:
+    - title: Separate the two engines
+      body: Embedding and generation each have their own provider and model setting. A local model can index a private file while a different one writes the answer.
+      cost: With a cloud model on the answering side, the retrieved chunks do leave the machine. Only Ollama on both sides is fully offline.
+      snippet:
+        title: ''
+        file: ''
+        url: ''
+        code: ''
+    - title: Split on structure first
+      body: The chunker cuts at headings before it considers paragraphs or sentences, so a chunk tends to match a section of the document.
+      cost: It counts characters, not tokens, so chunks do not line up exactly with a model’s limits.
+      snippet:
+        title: The order in which the splitter tries to cut
+        file: app/vectorstore.py
+        url: https://github.com/Saisrikar20/DocMind/blob/056faf22ba19b03a070e28843f062ec311f58c62/app/vectorstore.py#L40
+        code: separators = ["\n# ", "\n## ", "\n### ", "\n\n", "\n", ". ", " ", ""]
+    - title: Rebuild on conflict
+      body: If an old collection still conflicts with a new vector, the app deletes that collection and creates it again. The user never sees an index error.
+      cost: Other documents in that collection have to be indexed again.
+      snippet:
+        title: ''
+        file: ''
+        url: ''
+        code: ''
+  results:
+    summary: DocMind is a working open source app. What it supports is documented. How well it retrieves has not been measured.
+    rows:
+      - label: File types
+        value: '4'
+        note: PDF, DOCX, PPTX, HTML
+      - label: Model providers
+        value: '3'
+        note: for either engine
+      - label: Retrieval accuracy
+        value: Not measured
+        note: ''
+      - label: Response time
+        value: Not measured
+        note: ''
+    source: Project README and source code.
+  limits:
+    - OCR is turned off, so a scanned page with no text layer will not be read properly.
+    - If the embedding model is missing or unreachable, chunks are stored with empty vectors and the app still reports success. The file has to be indexed again.

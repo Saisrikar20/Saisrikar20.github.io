@@ -1,13 +1,207 @@
 title: HackMentor AI
-description: AI-powered evaluation engine accelerating hackathon scoring throughput by ~40% across 15+ judging panels. Engineered security guardrails blocking prompt injection attacks with 0 breaches across 30+ adversarial vectors.
-tagline: AI Security & Guardrails
+shortTitle: ''
+hidden: false
+featured: true
+order: 3
+tagline: Evaluation & prompt defence
+kind: pitch review
+problem: Let an LLM score hackathon pitches when the people writing the pitches want a higher score.
+description: An evaluation workspace built with the DEVS REC team. Submissions pass file checks and a prompt-injection scan before the model sees them, and the model has to answer in a fixed schema.
+searchText: Scores hackathon pitches with an LLM, behind a firewall that scans for prompt injection before the model reads anything.
+categories:
+  - ai-engineering
+  - security
+  - software
+status: Private repository
+role: Team project, I worked on the firewall, file parser and workspace
+challenge: The first word limits in the firewall blocked honest teams.
+fix: Sections are now counted separately, with a test for each case.
+result: 'All 16 security test cases pass: 10 for the firewall and 6 for the file parser.'
 techStack:
   - Python
-  - AI Security
-  - Prompt Defense
-  - Guardrails
-  - DEVS REC
+  - FastAPI
+  - Next.js
+  - Pydantic
+  - Prompt injection defence
+  - LLM integration
+notMyCode: []
 liveUrl: ''
-sourceUrl: https://github.com/Saisrikar20
-featured: true
-order: 4
+sourceUrl: ''
+drawing: gates
+picture:
+  alt: ''
+  caption: ''
+caseStudy:
+  role: Team project at DEVS REC. My commits centre on the firewall, the presentation parser and the evaluation workspace. Other members built the deployment, caching and parts of the interface.
+  problem: A language model can review hackathon pitches, but the text it reads was written by people who want a high score. A pitch deck can carry instructions as easily as ideas, and the file itself can be hostile.
+  why: HackMentor AI was built for hackathon teams, incubators and evaluators who need structured feedback on a problem statement and pitch. For the result to mean anything, a submission must not be able to steer its own score.
+  architecture: Every submission is treated as untrusted. It must pass two checks before the model reads it, and the model’s answer must pass two more before anyone sees it.
+  steps:
+    - name: File parser
+      detail: A PPTX file is a ZIP archive. Its real type, size and contents are checked before a slide is opened.
+    - name: Input firewall
+      detail: Rules look for instruction overrides, role changes, prompt extraction and requests for a score.
+    - name: Model pool
+      detail: If one Gemini model is overloaded, the request waits, retries and moves to the next.
+    - name: Schema
+      detail: Five criteria, each with a score and reasons. An answer in any other shape is rejected.
+    - name: Output scan
+      detail: The answer is searched for leaked prompt or rubric text.
+  diagram:
+    alt: HackMentor AI architecture. The submission form sends a deck and text to the file parser, then the input firewall, then a pool of Gemini models, then schema validation and an output scan, and finally the workspace. Blocked submissions return to the form with a reason.
+    caption: Green steps can stop a submission. A block goes back to the form with a reason (dashed).
+    nodes:
+      - id: form
+        label: Submission
+        note: problem, pitch, deck
+        column: 0
+        row: 0
+        kind: plain
+      - id: parser
+        label: File parser
+        note: type, size, archive
+        column: 1
+        row: 0
+        kind: guard
+      - id: fw
+        label: Input firewall
+        note: patterns and heuristics
+        column: 2
+        row: 0
+        kind: guard
+      - id: pool
+        label: Gemini pool
+        note: next model on overload
+        column: 3
+        row: 0
+        kind: model
+      - id: schema
+        label: Schema
+        note: Pydantic
+        column: 3
+        row: 1
+        kind: guard
+      - id: scan
+        label: Output scan
+        note: leaked prompt or rubric
+        column: 4
+        row: 1
+        kind: guard
+      - id: work
+        label: Workspace
+        note: scores, reasons, report
+        column: 5
+        row: 1
+        kind: plain
+      - id: blocked
+        label: Blocked
+        note: reason shown
+        column: 2
+        row: 1
+        kind: plain
+    edges:
+      - from: form
+        to: parser
+        conditional: false
+      - from: parser
+        to: fw
+        conditional: false
+      - from: fw
+        to: pool
+        conditional: false
+      - from: pool
+        to: schema
+        conditional: false
+      - from: schema
+        to: scan
+        conditional: false
+      - from: scan
+        to: work
+        conditional: false
+      - from: fw
+        to: blocked
+        conditional: true
+  screenshot:
+    alt: ''
+    caption: ''
+  technologies:
+    - name: FastAPI
+      use: Evaluation, sign-in and presentation endpoints
+    - name: Pydantic
+      use: Shape of every request and model answer
+    - name: Gemini
+      use: Evaluation, through a pool of models
+    - name: Next.js
+      use: Submission form and results workspace
+    - name: SQLAlchemy
+      use: Users and evaluations
+    - name: JWT, Google OAuth
+      use: Sign-in with institutional accounts
+  challenges:
+    - title: A firewall that blocked honest teams
+      challenge: The first limit for a problem statement was 50 words. Real statements are longer, and a combined submission was counted as one oversized section.
+      solution: The limit went to 300 and then 500 words, and sections are now counted separately from the total. A test covers both cases.
+      snippet:
+        title: ''
+        file: ''
+        url: ''
+        code: ''
+    - title: Two sets of rules
+      challenge: The form accepted input that the backend then refused, with no explanation.
+      solution: The form’s validation was matched to the firewall, and a blocked submission now shows why.
+      snippet:
+        title: ''
+        file: ''
+        url: ''
+        code: ''
+    - title: Overloaded models
+      challenge: Model APIs return errors when traffic spikes.
+      solution: Requests back off and retry, then fall through to the next model in the pool.
+      snippet:
+        title: ''
+        file: ''
+        url: ''
+        code: ''
+  decisions:
+    - title: Check before the model, not after
+      body: The firewall uses patterns and simple heuristics. A blocked submission never reaches the model, and the same input always gets the same verdict.
+      cost: Patterns catch known attacks. New phrasing can get past, which is why the schema and output checks exist.
+      snippet:
+        title: ''
+        file: ''
+        url: ''
+        code: ''
+    - title: Treat the file as hostile
+      body: The parser refuses oversized files, renamed files, decompression bombs and archive paths that point outside the folder.
+      cost: Only presentation files are accepted.
+      snippet:
+        title: ''
+        file: ''
+        url: ''
+        code: ''
+    - title: Force a schema
+      body: The interface draws scores, reasons and warnings from typed fields. A schema means it never has to interpret free text.
+      cost: A good answer in the wrong shape is thrown away.
+      snippet:
+        title: ''
+        file: ''
+        url: ''
+        code: ''
+  results:
+    summary: The security layers do what their tests ask of them. That is evidence about known attacks, not proof against new ones.
+    rows:
+      - label: Firewall tests
+        value: 10 of 10
+        note: 8 attack or leak cases, 2 clean ones
+      - label: File parser tests
+        value: 6 of 6
+        note: including a zip bomb and path traversal
+      - label: Agreement with human judges
+        value: Not measured
+        note: ''
+      - label: Time saved
+        value: Not measured
+        note: ''
+    source: Project README, confirmed by running both test scripts in December 2026.
+  limits:
+    - The code belongs to DEVS REC and is private. This page leaves out the exact rules and thresholds.

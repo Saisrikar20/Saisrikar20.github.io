@@ -1,0 +1,10 @@
+category: Machine learning & data
+skills:
+  - NumPy
+  - Pandas
+  - Polars
+  - Matplotlib
+  - Scikit-learn
+  - PyTorch
+  - Librosa
+order: 2

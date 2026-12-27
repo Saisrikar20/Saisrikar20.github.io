@@ -1,6 +1,28 @@
-headline: About Me
-paragraph1: I'm a second-year B.Tech student in AI & Data Science (Cybersecurity Honours, SGPA 8.98) at Rajalakshmi Engineering College, Chennai, and an AI/ML Associate at DEVS REC. I test what I learn by shipping real software — from local LangGraph agents and decoupled RAG platforms to native Rust telemetry overlays.
-paragraph2: Focused on the intersection of machine learning, systems engineering, and cybersecurity — designing privacy-first, deterministic AI infrastructure that runs locally without leaking data.
-basedIn: Chennai, IN
-studying: AI & Data Science, Cybersecurity Honours (SGPA 8.98)
-focus: Local AI Agents, RAG & Secure Systems
+headline: Curiosity turns into engineering.
+paragraphs:
+  - >-
+    I study Artificial Intelligence and Data Science at Rajalakshmi Engineering
+    College in Chennai, with honours in cybersecurity. At DEVS REC, the college
+    technical club, I work as an AI/ML Associate on tools for students.
+  - >-
+    I like to know what happens underneath. My machine learning projects are built,
+    debugged and written up from start to finish, failures included. One early model
+    reached 100% on its test set. The cause was data leakage, and that mistake is
+    documented next to the result that replaced it.
+  - >-
+    Much of my work is about local models. DocMind answers questions about private
+    documents, and MailShield AI sorts email. Both can run entirely on your own machine.
+statement: >-
+  I don't just want to use intelligent systems. I want to understand, engineer and
+  improve the systems behind them.
+facts:
+  - label: Location
+    value: Chennai, India
+  - label: Education
+    value: B.Tech AI & Data Science, Cybersecurity Honours
+  - label: Institution
+    value: Rajalakshmi Engineering College
+  - label: Graduation
+    value: '2029'
+  - label: Current position
+    value: AI/ML Associate at DEVS REC

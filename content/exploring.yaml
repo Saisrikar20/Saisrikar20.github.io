@@ -1,0 +1,26 @@
+updated: '2026-12-27'
+topics:
+  - title: Machine learning foundations
+    detail: Working through the maths under the libraries, and implementing core operations in NumPy on TensorTonic.
+    evidenceLabel: TensorTonic solutions
+    evidenceUrl: https://github.com/Saisrikar20/TensorTonic-Solutions
+  - title: Deep learning and neural networks
+    detail: Building up from activations and matrix operations to networks in PyTorch.
+    evidenceLabel: ''
+    evidenceUrl: ''
+  - title: Autonomous agents and LangGraph
+    detail: Multi-step tool use and memory between steps. No public project yet.
+    evidenceLabel: ''
+    evidenceUrl: ''
+  - title: Local inference and RAG
+    detail: Models served by Ollama, with retrieval by word counts in MailShield AI and by embeddings in DocMind.
+    evidenceLabel: DocMind case study
+    evidenceUrl: /projects/docmind
+  - title: MLOps and model deployment
+    detail: Packaging FastAPI services with Docker and running their tests automatically.
+    evidenceLabel: MailShield AI case study
+    evidenceUrl: /projects/mailshield-ai
+  - title: Cloud AI and data engineering
+    detail: Vertex AI and IAM on Google Cloud, and data warehousing on Snowflake.
+    evidenceLabel: Credentials
+    evidenceUrl: /#credentials

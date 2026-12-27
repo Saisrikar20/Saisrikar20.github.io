@@ -2,7 +2,6 @@
 
 import React, { useState } from 'react';
 import { useRouter } from 'next/navigation';
-import Link from 'next/link';
 import { ArrowLeft, Eye, EyeOff, Loader2 } from 'lucide-react';
 import { AdminThemeToggle } from '@/components/admin/AdminThemeToggle';
 
@@ -49,13 +48,13 @@ export default function LoginForm() {
       <div className="w-full max-w-sm bg-white dark:bg-[#0E0E13] border border-gray-200 dark:border-gray-800/80 rounded-2xl p-7 shadow-lg dark:shadow-2xl transition-colors duration-200">
         {/* Header Controls: Back Link & Theme Toggle */}
         <div className="flex items-center justify-between mb-6">
-          <Link
+          <a
             href="/"
             className="inline-flex items-center gap-1.5 text-xs text-gray-600 hover:text-[#D6544B] dark:text-gray-400 dark:hover:text-[#D6544B] px-3 py-1.5 rounded-full border border-gray-200 dark:border-gray-800 bg-white/70 dark:bg-white/[0.03] hover:border-[#D6544B]/40 dark:hover:border-[#D6544B]/40 transition-all font-medium"
           >
             <ArrowLeft size={13} />
             <span>Back to site</span>
-          </Link>
+          </a>
 
           <AdminThemeToggle />
         </div>
@@ -93,7 +92,7 @@ export default function LoginForm() {
               <button
                 type="button"
                 onClick={() => setShowPassword(!showPassword)}
-                className="absolute inset-y-0 right-0 pr-3.5 flex items-center appearance-none bg-transparent hover:bg-transparent border-0 shadow-none outline-none focus:outline-none text-gray-400 hover:text-gray-600 dark:text-gray-500 dark:hover:text-gray-300 transition-colors cursor-pointer"
+                className="absolute inset-y-0 right-0 w-11 flex items-center justify-center appearance-none bg-transparent hover:bg-transparent border-0 shadow-none outline-none focus:outline-none text-gray-400 hover:text-gray-600 dark:text-gray-500 dark:hover:text-gray-300 transition-colors cursor-pointer"
                 style={{ background: 'transparent', backgroundColor: 'transparent' }}
                 aria-label={showPassword ? 'Hide password' : 'Show password'}
               >

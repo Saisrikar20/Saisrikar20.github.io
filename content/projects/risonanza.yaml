@@ -1,12 +1,204 @@
-title: Voice Emotion Recognition (Risonanza)
-description: Real-time speech emotion classifier with sub-300ms audio inference and ~85% accuracy across 6 emotional states. Built and deployed under 24-hour hackathon constraints with Librosa MFCC and Scikit-learn.
-tagline: Audio ML & Signal Processing
+title: Voice Emotion Recognition
+shortTitle: Voice Emotion
+hidden: false
+featured: true
+order: 6
+tagline: Audio machine learning
+kind: speech
+problem: Tell how something was said, not what was said.
+description: Risonanza is a hackathon team project that estimates emotion from a short voice clip. Librosa turns the audio into 125 features and a random forest sorts them into eight emotions. I built the interface.
+searchText: A hackathon team project that sorts speech into eight emotions from MFCC and other audio features.
+categories:
+  - ai-ml
+  - data-science
+status: Hackathon, 2025
+role: Team of three, I built the interface
+challenge: A fresh server has no trained model, so the app has to be able to build one.
+fix: It loads a saved model if there is one. Otherwise it downloads the data, trains and saves.
+result: A working app that takes an uploaded or recorded voice. No accuracy is quoted, and the case study explains why.
 techStack:
   - Python
   - Librosa
+  - MFCC
+  - Scikit-learn
   - Streamlit
+notMyCode:
   - Scikit-learn
 liveUrl: https://risonanza.streamlit.app/
-sourceUrl: https://github.com/Saisrikar20
-featured: true
-order: 6
+sourceUrl: https://github.com/harishtpj/Risonanza
+drawing: mel
+picture:
+  alt: ''
+  caption: ''
+caseStudy:
+  role: Team project with Shwetha Ram R and M.V. Harish Kumar for the Bit-n-Build Hackathon, 2025. I built the Streamlit interface. The feature code and the model are my teammates’ work.
+  problem: People show stress and emotion in how they speak, but judging it by ear is subjective. The project description points to security, healthcare and customer service as places where a wrong reading matters.
+  why: It was built for a hackathon, to detect emotion and stress from voice automatically. The team chose features and a classical model over deep learning so that it runs on ordinary hardware.
+  architecture: 'Classical audio machine learning: turn a clip into a fixed list of numbers, scale them, and classify. The interface trains the model on first run and then loads the saved copy.'
+  steps:
+    - name: Load
+      detail: Three seconds of audio, starting half a second in.
+    - name: Augment
+      detail: For training, each clip also gets versions with noise, a new pitch, a slower tempo, more volume and a time shift.
+    - name: Extract
+      detail: Librosa computes MFCCs with their first and second changes over time, plus pitch, spectral shape and energy.
+    - name: Classify
+      detail: A random forest gives a probability for each of the eight emotions.
+    - name: Show
+      detail: The app displays the emotion, a stress estimate and the waveform.
+  diagram:
+    alt: Risonanza architecture. RAVDESS clips are augmented, turned into features, and used to train a random forest that is saved to disk. In the app, a visitor’s clip goes through the same features into the saved model, giving an emotion and a stress estimate.
+    caption: Training starts at RAVDESS, the app at the voice. Both use the same feature code.
+    nodes:
+      - id: data
+        label: RAVDESS
+        note: acted speech clips
+        column: 0
+        row: 0
+        kind: store
+      - id: aug
+        label: Augment
+        note: five altered copies
+        column: 1
+        row: 0
+        kind: plain
+      - id: feat
+        label: Features
+        note: 125 per clip
+        column: 2
+        row: 0
+        kind: plain
+      - id: train
+        label: Random forest
+        note: 800 trees
+        column: 3
+        row: 0
+        kind: model
+      - id: voice
+        label: Voice
+        note: upload or microphone
+        column: 0
+        row: 1
+        kind: plain
+      - id: feat2
+        label: Features
+        note: same code
+        column: 2
+        row: 1
+        kind: plain
+      - id: saved
+        label: Saved model
+        note: ''
+        column: 3
+        row: 1
+        kind: store
+      - id: out
+        label: Emotion
+        note: and a stress estimate
+        column: 4
+        row: 1
+        kind: plain
+    edges:
+      - from: data
+        to: aug
+        conditional: false
+      - from: aug
+        to: feat
+        conditional: false
+      - from: feat
+        to: train
+        conditional: false
+      - from: train
+        to: saved
+        conditional: false
+      - from: voice
+        to: feat2
+        conditional: false
+      - from: feat2
+        to: saved
+        conditional: false
+      - from: saved
+        to: out
+        conditional: false
+  screenshot:
+    alt: ''
+    caption: ''
+  technologies:
+    - name: Librosa
+      use: Audio loading, features and altered copies
+    - name: Scikit-learn
+      use: Scaling and the random forest
+    - name: Streamlit
+      use: Upload, recording, results and charts
+    - name: RAVDESS
+      use: Public dataset of acted emotional speech
+  challenges:
+    - title: Studio clips, everyday microphones
+      challenge: RAVDESS is recorded by actors in a studio. A visitor’s microphone sounds different.
+      solution: Five altered copies of each clip add noise and vary pitch, speed, volume and timing.
+      snippet:
+        title: ''
+        file: ''
+        url: ''
+        code: ''
+    - title: Nothing to load on a fresh server
+      challenge: The trained model is not in the repository, so a new deployment starts without one.
+      solution: The app tries the saved model first. If there is none, it downloads the data, trains and saves. The result is cached for later visitors.
+      snippet:
+        title: Load the model, or make it
+        file: app.py
+        url: https://github.com/harishtpj/Risonanza/blob/c4001004b104c77d53982c78582693e0b1c76597/app.py#L25-L35
+        code: |-
+          @st.cache_resource
+          def load_model():
+              model = sdm.StressDetectorModel()
+              try:
+                  model.load()
+              except:
+                  import setup_dataset
+                  dataset = h.load_dataset("ravdess_dataset")
+                  model.train(*h.build_features(dataset))
+                  model.save()
+              return model
+  decisions:
+    - title: Features before deep learning
+      body: The project notes call for classical models because they run on standard hardware. The model needs no GPU to train or to serve.
+      cost: It only knows what the chosen features capture.
+      snippet:
+        title: 40 averages, 80 changes over time, then pitch, three spectral measures and energy. Written by my teammates.
+        file: risonanza/audio_feature.py
+        url: https://github.com/harishtpj/Risonanza/blob/c4001004b104c77d53982c78582693e0b1c76597/risonanza/audio_feature.py#L153-L159
+        code: |-
+          return np.hstack([
+              mfccs_mean,
+              *extract_delta_features(mfccs),
+              extract_pitch_fft(y, sr),
+              *extract_spectral_features(y, sr),
+              rms
+          ])
+    - title: Keep the audio on the machine
+      body: Run locally, the app analyses audio without a cloud service.
+      cost: 'The hosted demo is different: there, a recording is sent to the server that runs it.'
+      snippet:
+        title: ''
+        file: ''
+        url: ''
+        code: ''
+  results:
+    summary: The app works from recording to result. Its accuracy has not been tested in a way worth quoting.
+    rows:
+      - label: Emotions
+        value: '8'
+        note: neutral, calm, happy, sad, angry, fear, disgust, surprise
+      - label: Features per clip
+        value: '125'
+        note: ''
+      - label: Accuracy
+        value: Not quoted
+        note: see limits
+    source: Source code and README of the project.
+  limits:
+    - Altered copies are made before the data is split. Versions of one clip can land in both training and test sets, so the score the app prints is too optimistic.
+    - 'The stress estimate is not reliable yet: its weights are listed in a different order from the model’s labels.'
+    - The model learned from actors in a studio. Everyday speech will differ.
+    - The demo sleeps when nobody uses it, and can take several minutes to start.

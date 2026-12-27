@@ -1,17 +1,10 @@
-category: Tools & Data Platforms
+category: Infrastructure & tools
 skills:
-  - Snowflake
-  - PostgreSQL
-  - SQLite
-  - ChromaDB
-  - Ollama
-  - Docling
   - Docker
-  - Playwright
   - Git
   - GitHub
-  - Bash
-  - VirtualBox
   - Linux
+  - Bash
+  - Google Cloud
   - VS Code
-order: 4
+order: 6

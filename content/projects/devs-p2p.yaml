@@ -1,13 +1,213 @@
 title: DEVs P2P
-description: Open-source peer-to-peer technical learning platform for DEVS REC with structured roadmaps across 5 engineering domains, interactive 3D mentor directory, curated resource library, and local progress tracking.
-tagline: Web Platform & Community
-techStack:
-  - TypeScript
-  - React 19
-  - Tailwind v4
-  - Three.js
-  - DEVS REC
-liveUrl: https://learn.devsrec.com/
-sourceUrl: https://github.com/Saisrikar20/DEVs-P2P
+shortTitle: ''
+hidden: false
 featured: true
 order: 5
+tagline: Peer-to-peer learning platform
+kind: learning site
+problem: Give a student club one place to learn from, with a clear path instead of a pile of links.
+description: A learning platform with roadmaps for five engineering tracks, topic checklists, a searchable resource library and a mentor directory. Progress stays in the reader’s own browser.
+searchText: A React and TypeScript platform where students learn from roadmaps in five engineering tracks.
+categories:
+  - software
+status: Live
+role: Built for DEVS REC, all code mine
+challenge: In the 3D mentor carousel, clicks landed beside the buttons they were meant for.
+fix: The active card sits flat at depth zero, so what you see is what you click.
+result: Live, with 5 tracks, 26 phases and 80 topics.
+techStack:
+  - React
+  - TypeScript
+  - Tailwind CSS
+  - CSS 3D
+  - Vite
+notMyCode: []
+liveUrl: https://learn.devsrec.com/
+sourceUrl: https://github.com/Saisrikar20/DEVs-P2P
+drawing: auto
+picture:
+  file: /images/projects/devs-p2p/home.webp
+  alt: 'The DEVs P2P home page: the heading “Open-Source Engineering Roadmaps for Tomorrow’s Developers” above artwork drawn in text characters'
+  caption: The live site at learn.devsrec.com.
+caseStudy:
+  role: Built for DEVS REC. All commits in the repository are mine. Each track’s content is credited to its mentors, and I am one of the three for AI and machine learning.
+  problem: 'Learning an engineering field alone means guessing the order: what to know first, which resource to trust, and what to build. DEVs P2P gives each track prerequisites, a phased roadmap, a resource library and projects.'
+  why: The aim is structured, self-paced roadmaps curated by student mentors and practitioners, open source so that other clubs can adapt them.
+  architecture: A single-page app with no backend. Content, routing and progress all live in the browser, and content is kept fully apart from the components that draw it.
+  steps:
+    - name: Describe
+      detail: A track file holds prerequisites, phases, topics, resources, projects and mentors.
+    - name: Register
+      detail: A registry lists the tracks and their aliases, such as cloud and devops.
+    - name: Route
+      detail: A small hook switches track and updates the address without a page load.
+    - name: Draw
+      detail: Roadmap, resources, projects and mentors use the same components on every track.
+    - name: Remember
+      detail: Finished topics and bookmarks are saved for each track in the browser.
+  diagram:
+    alt: DEVs P2P architecture. Five track files conform to shared types and are collected in a registry. The router picks a track from the address and the shared components draw it. Progress is read from and written to local storage.
+    caption: Adding a track means adding data. The components stay the same.
+    nodes:
+      - id: types
+        label: Shared types
+        note: checked at build time
+        column: 0
+        row: 0
+        kind: guard
+      - id: data
+        label: 5 track files
+        note: phases, topics, resources
+        column: 0
+        row: 1
+        kind: store
+      - id: reg
+        label: Registry
+        note: name to track
+        column: 1
+        row: 1
+        kind: plain
+      - id: router
+        label: Router
+        note: custom, History API
+        column: 2
+        row: 1
+        kind: plain
+      - id: url
+        label: Address
+        note: or a track button
+        column: 2
+        row: 0
+        kind: plain
+      - id: ui
+        label: Track page
+        note: shared components
+        column: 3
+        row: 1
+        kind: plain
+      - id: store
+        label: localStorage
+        note: progress per track
+        column: 4
+        row: 1
+        kind: store
+    edges:
+      - from: types
+        to: data
+        conditional: false
+      - from: data
+        to: reg
+        conditional: false
+      - from: reg
+        to: router
+        conditional: false
+      - from: url
+        to: router
+        conditional: false
+      - from: router
+        to: ui
+        conditional: false
+      - from: ui
+        to: store
+        conditional: false
+  screenshot:
+    file: /images/projects/devs-p2p/screenshot.webp
+    alt: The AI and machine learning track on DEVs P2P, showing its phased roadmap
+    caption: The AI and machine learning track. All of this content comes from one data file.
+  technologies:
+    - name: React 19
+      use: Interface
+    - name: TypeScript
+      use: Components and the shape of every track
+    - name: Tailwind CSS 4
+      use: Styling
+    - name: CSS 3D transforms
+      use: Mentor carousel
+    - name: Canvas
+      use: Hero artwork drawn from 1,104 characters
+    - name: Vite, Vercel
+      use: Build and hosting
+  challenges:
+    - title: Clicks that missed the button
+      challenge: In the 3D carousel, the visible button and the area that responded to a click were offset.
+      solution: The active card now sits at depth zero with a flat transform style, so what you see and what you click are in the same place. Side cards keep their depth.
+      snippet:
+        title: Only the side cards get depth and rotation
+        file: src/components/EventHostsSection.tsx
+        url: https://github.com/Saisrikar20/DEVs-P2P/blob/b74fda949fc5a1deaf5b1a043a4c26add906b4b7/src/components/EventHostsSection.tsx#L257-L266
+        code: |-
+          style={{
+            transform: `translate3d(${x}px, 0px, ${z}px) rotateY(${rotY}deg) scale(${scale})`,
+            zIndex,
+            opacity,
+            pointerEvents: Math.abs(offset) >= 2 ? 'none' : 'auto',
+          }}
+    - title: Tracks of different sizes
+      challenge: The AI track lists 31 resources and frontend lists 5. Long project descriptions broke the layout.
+      solution: Longer blocks collapse behind a “show more” control, so no text is cut off.
+      snippet:
+        title: ''
+        file: ''
+        url: ''
+        code: ''
+  decisions:
+    - title: Content as typed data
+      body: Every phase must have topics, a milestone project and a difficulty. TypeScript reports a missing field before the site is deployed.
+      cost: Changing content needs a commit.
+      snippet:
+        title: What every phase has to provide
+        file: src/types/index.ts
+        url: https://github.com/Saisrikar20/DEVs-P2P/blob/b74fda949fc5a1deaf5b1a043a4c26add906b4b7/src/types/index.ts#L30-L47
+        code: |-
+          export interface RoadmapPhase {
+            id: string;
+            phaseNumber: number;
+            title: string;
+            tagline: string;
+            duration: string;
+            difficulty: Level;
+            color: string;
+            badgeColor: string;
+            iconName: string;
+            overview: string;
+            topics: RoadmapTopic[];
+            milestoneProject: {
+              title: string;
+              description: string;
+              deliverables: string[];
+            };
+          }
+    - title: No accounts
+      body: Progress stays in the browser. There is nothing to sign up for and no student data to protect.
+      cost: Progress does not follow you to another device, and clearing the browser erases it.
+      snippet:
+        title: ''
+        file: ''
+        url: ''
+        code: ''
+    - title: No 3D library
+      body: The carousel is CSS and the artwork is a canvas. Neither adds a graphics dependency to the download.
+      cost: Position, depth and click handling all have to be worked out by hand.
+      snippet:
+        title: ''
+        file: ''
+        url: ''
+        code: ''
+  results:
+    summary: The platform is live and all five tracks have content.
+    rows:
+      - label: Tracks
+        value: '5'
+        note: 26 phases
+      - label: Topics
+        value: '80'
+        note: ''
+      - label: Resources
+        value: '55'
+        note: and 26 project ideas
+      - label: Learners
+        value: Not tracked
+        note: ''
+    source: Counted from the track files in the repository, December 2026.
+  limits:
+    - Opening a track address such as /aiml directly currently shows the front page. The hash form, /#/aiml, works.

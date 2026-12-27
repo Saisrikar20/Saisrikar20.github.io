@@ -4,7 +4,7 @@ import { verifyAdminToken } from '@/lib/auth';
 import { getAnalyticsSummary, clearAnalytics, restoreAnalytics } from '@/lib/analytics';
 
 export async function GET(request: Request) {
-  const cookieStore = cookies();
+  const cookieStore = await cookies();
   const token = cookieStore.get('admin_session')?.value;
   const isAuthenticated = await verifyAdminToken(token);
 
@@ -20,7 +20,7 @@ export async function GET(request: Request) {
 }
 
 export async function POST(request: Request) {
-  const cookieStore = cookies();
+  const cookieStore = await cookies();
   const token = cookieStore.get('admin_session')?.value;
   const isAuthenticated = await verifyAdminToken(token);
 
@@ -41,7 +41,7 @@ export async function POST(request: Request) {
 }
 
 export async function DELETE() {
-  const cookieStore = cookies();
+  const cookieStore = await cookies();
   const token = cookieStore.get('admin_session')?.value;
   const isAuthenticated = await verifyAdminToken(token);
 

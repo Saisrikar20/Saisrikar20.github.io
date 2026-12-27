@@ -1,11 +1,157 @@
 title: Multithreaded PortScanner
-description: Lightweight multithreaded TCP port scanner in Python using socket, threading, and colorama for fast open/closed/filtered port discovery.
-tagline: Network Security Tooling
+shortTitle: PortScanner
+hidden: false
+featured: false
+order: 8
+tagline: Network tooling
+kind: network tool
+problem: See which TCP ports on a host answer, and tell closed from filtered.
+description: A small scanner written directly on Python sockets, one thread per port, with a lock so the output stays readable.
+searchText: Scans TCP ports with threads and raw Python sockets to find what is open, closed or filtered.
+categories:
+  - security
+  - software
+status: Open source
+role: Solo project
+challenge: Threads that finish together write over each other.
+fix: A shared lock lets one thread print at a time.
+result: Reports ports 1 to 99 as open, closed or filtered. Speed is not measured.
 techStack:
   - Python
   - Sockets
-  - Multithreading
+  - Threading
+notMyCode: []
 liveUrl: ''
 sourceUrl: https://github.com/Saisrikar20/PortScanner
-featured: false
-order: 10
+drawing: auto
+picture:
+  alt: ''
+  caption: ''
+caseStudy:
+  role: ''
+  problem: Before securing a machine you need to know which of its ports answer. A useful scan also separates a port that refuses a connection from one that stays silent.
+  why: It is a lightweight tool for identifying open, closed and filtered ports, written on Python’s own sockets, so each result maps to something that happens on the network.
+  architecture: A loop starts one thread for each port. Every thread tries one connection, reads the result code and prints a line while holding a lock.
+  steps:
+    - name: Connect
+      detail: Each thread attempts a full TCP connection and gives up after half a second.
+    - name: Interpret
+      detail: Code 0 means open and 111 means the connection was refused. Anything else is reported as filtered.
+    - name: Print
+      detail: The state is written as a word and shown in colour.
+  diagram:
+    alt: PortScanner architecture. A loop over ports starts one thread each. A thread attempts a connection with a half second timeout, the result code is mapped to open, closed or filtered, and a lock guards the output.
+    caption: The middle three steps run in 99 threads at once.
+    nodes:
+      - id: loop
+        label: Port loop
+        note: 1 to 99
+        column: 0
+        row: 0
+        kind: plain
+      - id: thread
+        label: Thread
+        note: one per port
+        column: 1
+        row: 0
+        kind: plain
+      - id: connect
+        label: connect_ex
+        note: 0.5 second timeout
+        column: 2
+        row: 0
+        kind: plain
+      - id: code
+        label: Result code
+        note: 0, 111 or other
+        column: 3
+        row: 0
+        kind: plain
+      - id: print
+        label: Output
+        note: behind a lock
+        column: 4
+        row: 0
+        kind: guard
+    edges:
+      - from: loop
+        to: thread
+        conditional: false
+      - from: thread
+        to: connect
+        conditional: false
+      - from: connect
+        to: code
+        conditional: false
+      - from: code
+        to: print
+        conditional: false
+  screenshot:
+    alt: ''
+    caption: ''
+  technologies:
+    - name: socket
+      use: TCP connections
+    - name: threading
+      use: One thread per port, and the print lock
+    - name: colorama
+      use: Coloured output
+  challenges:
+    - title: Garbled output
+      challenge: Many threads finish at the same moment and would print over each other.
+      solution: A shared lock lets one thread write at a time.
+      snippet:
+        title: Connect, then print under the lock
+        file: port_scanner.py
+        url: https://github.com/Saisrikar20/PortScanner/blob/8eb14bb6b467a65e2e07425bfbee0ce3dc4ff187/port_scanner.py#L14-L22
+        code: |-
+          result = sckt.connect_ex((target, port))
+
+          with lock:
+              if result == 0:
+                  print(f"{Fore.GREEN}[OPEN     ] Port {port}")
+              elif result == 111:
+                  print(f"{Fore.RED}[CLOSED   ] Port {port}")
+              else:
+                  print(f"{Fore.YELLOW}[FILTERED ] Port {port}")
+  decisions:
+    - title: Result codes instead of exceptions
+      body: connect_ex returns a number where connect would raise an error. A refused connection becomes an ordinary value to compare.
+      cost: 111 is the Linux code for “refused”. Other systems use another number, so closed ports there would show as filtered.
+      snippet:
+        title: ''
+        file: ''
+        url: ''
+        code: ''
+    - title: A full connection
+      body: The scan completes the TCP handshake, which any user is allowed to do.
+      cost: It is easier to see in the target’s logs than a half-open scan.
+      snippet:
+        title: ''
+        file: ''
+        url: ''
+        code: ''
+    - title: Threads
+      body: Nearly all the time goes on waiting for the network, so the threads overlap well.
+      cost: One thread per port suits 99 ports. A full range of 65,535 would need a pool.
+      snippet:
+        title: ''
+        file: ''
+        url: ''
+        code: ''
+  results:
+    summary: A small tool that does one job. It has no published timings.
+    rows:
+      - label: Ports per run
+        value: '99'
+        note: ''
+      - label: States reported
+        value: '3'
+        note: open, closed, filtered
+      - label: Scan time
+        value: Not measured
+        note: ''
+    source: Source code of the project.
+  limits:
+    - The target address and port range are written in the source.
+    - Only scan machines you own or have permission to test.

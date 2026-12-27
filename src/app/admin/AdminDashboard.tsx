@@ -1,7 +1,6 @@
 'use client';
 
 import React, { useState } from 'react';
-import Link from 'next/link';
 import {
   LogOut,
   ExternalLink,
@@ -24,6 +23,8 @@ const SECTIONS = [
   { id: 'posts', label: 'Blog Posts', icon: BookOpen, path: '/keystatic/collection/posts' },
   { id: 'projects', label: 'Selected Work', icon: Briefcase, path: '/keystatic/collection/projects' },
   { id: 'skills', label: 'Skills Quadrants', icon: Layers, path: '/keystatic/collection/skills' },
+  { id: 'experience', label: 'Experience', icon: Briefcase, path: '/keystatic/collection/experience' },
+  { id: 'exploring', label: 'Exploring', icon: BookOpen, path: '/keystatic/singleton/exploring' },
   { id: 'education', label: 'Education', icon: GraduationCap, path: '/keystatic/collection/education' },
   { id: 'certifications', label: 'Certifications', icon: Award, path: '/keystatic/collection/certifications' },
   { id: 'about', label: 'About Me', icon: User, path: '/keystatic/singleton/about' },
@@ -120,7 +121,7 @@ export default function AdminDashboard() {
           {/* Theme Toggle Button */}
           <AdminThemeToggle />
 
-          <Link
+          <a
             href="/"
             target="_blank"
             className="inline-flex items-center gap-1 text-xs font-medium text-gray-700 dark:text-gray-300 hover:text-[#D6544B] dark:hover:text-[#D6544B] p-1.5 sm:px-2.5 sm:py-1.5 rounded-full border border-gray-200 dark:border-gray-800 bg-white dark:bg-[#14141C] hover:border-[#D6544B]/40 dark:hover:border-[#D6544B]/40 transition-all shadow-sm"
@@ -128,7 +129,7 @@ export default function AdminDashboard() {
           >
             <ExternalLink size={12} />
             <span className="hidden sm:inline">Live Site</span>
-          </Link>
+          </a>
 
           {activeTab === 'cms' && (
             <a

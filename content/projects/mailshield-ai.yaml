@@ -1,14 +1,210 @@
 title: MailShield AI
-description: Privacy-first, fully offline email triage & threat intelligence platform powered by a local dual-model Ollama ensemble (phi3 + mistral) and a custom RAG engine, containerized with Docker alongside an 8-stage security forensics pipeline.
-tagline: Offline Email AI & Forensics
+shortTitle: ''
+hidden: false
+featured: true
+order: 2
+tagline: Privacy-first email intelligence
+kind: email triage
+problem: Find the few emails that matter in a crowded college inbox, without a cloud service reading them.
+description: Email triage that runs on local language models. One model filters, a second checks whatever is left, and a retrieval step shows them how similar mail was labelled before. When both vote, one “important” is enough.
+searchText: Sorts email with two local language models. The second checks what the first wants to keep. The email never leaves the machine.
+categories:
+  - ai-engineering
+  - security
+status: Private repository
+role: Solo project
+challenge: Small models do not always answer in the format they were asked for.
+fix: The parser accepts a word, a sentence or JSON, and falls back to a safe label when none fits.
+result: Runs on local models, with 24 automated tests passing. Label accuracy is not measured yet.
 techStack:
   - Python
+  - FastAPI
   - Ollama
   - RAG
-  - FastAPI
   - Docker
-  - Forensics
+notMyCode: []
 liveUrl: ''
-sourceUrl: https://github.com/Saisrikar20/MailShield-AI
-featured: true
-order: 3
+sourceUrl: ''
+drawing: vote
+picture:
+  alt: ''
+  caption: ''
+caseStudy:
+  role: ''
+  problem: An academic inbox mixes exam timetables, hall tickets and placement notices with club circulars and marketing. The important ones have deadlines and are easy to miss.
+  why: Sorting this mail automatically normally means sending it to a cloud service. MailShield AI does the sorting on your own machine, so the content is never sent to a third party.
+  architecture: Each email passes through rules, a memory of earlier decisions, and up to two local models. The later and slower steps run only when the earlier ones cannot settle the label.
+  steps:
+    - name: Fetch
+      detail: Unread messages arrive over IMAP. Quoted replies are removed.
+    - name: Recall
+      detail: A near-identical earlier email settles the label at once. Otherwise the three most similar emails become examples in the prompt.
+    - name: First vote
+      detail: phi3 answers. If it says low priority or spam, that stands.
+    - name: Second vote
+      detail: Anything else goes to mistral. One vote for important is enough.
+    - name: Act
+      detail: The message stays, is archived or goes to trash. Important mail can trigger an alert.
+    - name: Learn
+      detail: A manual correction is stored as an example that counts for more in later searches.
+  diagram:
+    alt: MailShield AI architecture. Mail is fetched over IMAP, checked against rules, compared with earlier emails, labelled by phi3 and, when needed, by mistral. The votes are combined and an action is taken. Corrections go back into memory.
+    caption: 'Dashed paths are shortcuts and feedback: a near-identical email reuses its label, and a correction becomes a new example.'
+    nodes:
+      - id: imap
+        label: IMAP fetch
+        note: unread mail over TLS
+        column: 0
+        row: 0
+        kind: plain
+      - id: rules
+        label: Rules
+        note: priority senders
+        column: 1
+        row: 0
+        kind: guard
+      - id: memory
+        label: Memory
+        note: similar past emails
+        column: 2
+        row: 0
+        kind: store
+      - id: phi
+        label: phi3
+        note: first vote
+        column: 3
+        row: 0
+        kind: model
+      - id: mistral
+        label: mistral
+        note: only if phi3 keeps it
+        column: 4
+        row: 0
+        kind: model
+      - id: correct
+        label: Correction
+        note: extra weight later
+        column: 2
+        row: 1
+        kind: plain
+      - id: act
+        label: Label and act
+        note: keep, archive or trash
+        column: 4
+        row: 1
+        kind: plain
+      - id: alert
+        label: Telegram
+        note: optional alert
+        column: 5
+        row: 1
+        kind: plain
+    edges:
+      - from: imap
+        to: rules
+        conditional: false
+      - from: rules
+        to: memory
+        conditional: false
+      - from: memory
+        to: phi
+        conditional: false
+      - from: phi
+        to: mistral
+        conditional: false
+      - from: mistral
+        to: act
+        conditional: false
+      - from: phi
+        to: act
+        conditional: true
+      - from: correct
+        to: memory
+        conditional: true
+      - from: act
+        to: alert
+        conditional: false
+  screenshot:
+    alt: ''
+    caption: ''
+  technologies:
+    - name: Ollama
+      use: Runs phi3 and mistral locally
+    - name: FastAPI
+      use: API, dashboard and live scan stream
+    - name: IMAP
+      use: Reads and files mail in several Gmail accounts
+    - name: JSON store
+      use: Memory of past emails and labels
+    - name: Docker
+      use: Packaging
+    - name: pytest
+      use: Rules, dates, retrieval, accounts and API
+  challenges:
+    - title: Models that ignore the format
+      challenge: A small model asked for one word may return a sentence, or JSON.
+      solution: The parser accepts either, keeps only one of the four valid labels, and falls back to normal when it finds none.
+      snippet:
+        title: ''
+        file: ''
+        url: ''
+        code: ''
+    - title: Connections that drop
+      challenge: Connection resets are common in long IMAP sessions, and local inference makes sessions long.
+      solution: Mail actions reconnect and try again, so one reset does not end the scan.
+      snippet:
+        title: ''
+        file: ''
+        url: ''
+        code: ''
+    - title: From one account to many
+      challenge: The first version assumed a single Gmail account. Memory, scan state and feedback were shared.
+      solution: A later version added an account registry and gave every account its own memory and state.
+      snippet:
+        title: ''
+        file: ''
+        url: ''
+        code: ''
+  decisions:
+    - title: One vote for important is enough
+      body: When both models vote and disagree, a single “important” wins. The aim is to reduce the risk of missing a critical email.
+      cost: Some unimportant mail stays in the inbox.
+      snippet:
+        title: ''
+        file: ''
+        url: ''
+        code: ''
+    - title: Ask the second model only when needed
+      body: By default the models run one after the other, and mistral is skipped when phi3 has already filtered a message out. Running both at once is a setting.
+      cost: An important email that phi3 calls low priority is never seen by mistral.
+      snippet:
+        title: ''
+        file: ''
+        url: ''
+        code: ''
+    - title: A file instead of a vector database
+      body: Retrieval is cosine similarity over word counts, kept in a JSON file. There is no external database to run, and the file can be read by eye.
+      cost: It matches words, not meaning. An email phrased in a new way finds no useful example.
+      snippet:
+        title: ''
+        file: ''
+        url: ''
+        code: ''
+  results:
+    summary: The pipeline works end to end and its parts are tested. There is no labelled set of emails yet, so its accuracy is unknown.
+    rows:
+      - label: Automated tests
+        value: 24 of 24
+        note: passing, run December 2026
+      - label: Local models
+        value: '2'
+        note: phi3 and mistral
+      - label: Label accuracy
+        value: Not measured
+        note: ''
+      - label: Time per email
+        value: Not measured
+        note: ''
+    source: Test suite in the project repository, run locally. The tests cover the code around the models, not the quality of their labels.
+  limits:
+    - The repository is private, so this page describes the design and quotes no code.

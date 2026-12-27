@@ -14,17 +14,23 @@ export async function computeToken(password: string): Promise<string> {
   return hashArray.map((b) => b.toString(16).padStart(2, '0')).join('');
 }
 
+/**
+ * There is deliberately no default password: this repository is public, so a
+ * default would let anyone in. Without ADMIN_PASSWORD, admin stays locked.
+ */
+export const adminConfigured = () => Boolean(process.env.ADMIN_PASSWORD);
+
 export async function verifyAdminToken(cookieValue: string | undefined): Promise<boolean> {
-  if (!cookieValue || typeof cookieValue !== 'string') return false;
-  const adminPassword = process.env.ADMIN_PASSWORD || 'saisrikar-admin-2026';
-  const expectedToken = await computeToken(adminPassword);
-  return cookieValue === expectedToken;
+  const adminPassword = process.env.ADMIN_PASSWORD;
+  if (!adminPassword || !cookieValue) return false;
+  return cookieValue === (await computeToken(adminPassword));
 }
 
 export async function verifyPassword(
   inputPassword: string
 ): Promise<{ valid: boolean; token: string }> {
-  const adminPassword = process.env.ADMIN_PASSWORD || 'saisrikar-admin-2026';
+  const adminPassword = process.env.ADMIN_PASSWORD;
+  if (!adminPassword) return { valid: false, token: '' };
   const expectedToken = await computeToken(adminPassword);
   const inputToken = await computeToken(inputPassword);
 

@@ -267,6 +267,8 @@ export async function recordTrafficHit(params: {
   const p = params.path;
   if (
     !p ||
+    !p.startsWith('/') ||
+    p.length > 200 ||
     p.startsWith('/_next') ||
     p.startsWith('/api') ||
     p.startsWith('/admin') ||
@@ -300,7 +302,8 @@ export async function recordTrafficHit(params: {
 
   // Persist across cloud KV and local files
   if (KV_URL && KV_TOKEN) {
-    saveEventsToKV(events).catch((e) => console.error('Background KV save error:', e));
+    // Awaited: a serverless function can be frozen as soon as it has responded.
+    await saveEventsToKV(events);
   }
   saveEventsToFile(events);
 }

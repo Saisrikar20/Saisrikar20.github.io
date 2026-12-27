@@ -1,0 +1,7 @@
+category: Databases
+skills:
+  - PostgreSQL
+  - SQLite
+  - ChromaDB
+  - Snowflake
+order: 5

@@ -1,13 +1,216 @@
 title: GameLap
-description: Lightweight always-on-top system telemetry and media overlay engineered in native Rust (eframe/egui, NVML, sysinfo) and Python PySide6. Tracks CPU/GPU temperatures, live FPS, network ping, Spotify/browser media, and bottleneck diagnostics at <18 MB RAM and <0.2% CPU.
-tagline: Cross-Platform Rust Telemetry
+shortTitle: ''
+hidden: false
+featured: true
+order: 4
+tagline: System telemetry overlay
+kind: system overlay
+problem: Show live system stats during a game without costing the game anything noticeable.
+description: 'An always-on-top overlay for gaming laptops: CPU, GPU, memory, battery, latency and the current track. First written in Python, then ported to native Rust for Windows and Linux.'
+searchText: A native Rust overlay that shows CPU, GPU and memory telemetry during a game, sampled on a background thread.
+categories:
+  - software
+status: Open source
+role: Solo project
+challenge: Linux on Wayland does not let a normal window stay on top of a game.
+fix: It starts under XWayland and asks for the “above” window hint there.
+result: Rust typically uses 10–18 MB of memory and under 0.2% of the processor. Python used 72.7 MB and about 1%.
 techStack:
   - Rust
   - egui
   - NVML
   - Python
-  - PySide6
+notMyCode: []
 liveUrl: ''
 sourceUrl: https://github.com/Saisrikar20/gamelap
-featured: true
-order: 1
+drawing: memory
+picture:
+  alt: ''
+  caption: ''
+caseStudy:
+  role: ''
+  problem: An overlay competes with the game it measures. The usual option, Windows Game Bar, takes an estimated 150 to 300 MB and keeps its widgets in separate boxes.
+  why: GameLap puts the same information in one compact strip that stays click-through during play. It began as a Python script. The Rust version brings it to Linux and cuts what it costs to run.
+  architecture: Measuring and drawing are kept apart. A background thread collects everything on its own schedule and publishes a snapshot. The interface reads the newest snapshot and never waits for a sensor.
+  steps:
+    - name: Sample
+      detail: The worker reads processor, memory, network and process data once a second.
+    - name: Pace
+      detail: 'Slow readings run less often: processor temperature every 3 seconds, latency every 5.'
+    - name: Publish
+      detail: A complete snapshot replaces the last one behind a mutex.
+    - name: Draw
+      detail: The interface repaints from whatever snapshot is there.
+    - name: Diagnose
+      detail: A shortcut turns the numbers into one suggestion, such as closing the app that uses the most memory.
+  diagram:
+    alt: GameLap architecture. System counters, NVML and a latency probe feed one worker thread, which writes a snapshot to shared state. The hotkey thread also writes to shared state. The egui interface reads it and draws the overlay, and a rule set turns it into a diagnosis.
+    caption: Three sources, two background threads, one shared snapshot.
+    nodes:
+      - id: sys
+        label: sysinfo
+        note: CPU, memory, network
+        column: 0
+        row: 0
+        kind: plain
+      - id: nvml
+        label: NVML
+        note: GPU load and temperature
+        column: 0
+        row: 1
+        kind: plain
+      - id: ping
+        label: Latency probe
+        note: every 5 seconds
+        column: 0
+        row: 2
+        kind: plain
+      - id: worker
+        label: Worker thread
+        note: once a second
+        column: 1
+        row: 1
+        kind: plain
+      - id: state
+        label: Shared snapshot
+        note: Arc and Mutex
+        column: 2
+        row: 1
+        kind: store
+      - id: keys
+        label: Hotkey thread
+        note: every 50 ms
+        column: 2
+        row: 2
+        kind: plain
+      - id: ui
+        label: egui
+        note: draws every 100 ms
+        column: 3
+        row: 1
+        kind: plain
+      - id: diag
+        label: Diagnosis
+        note: one plain suggestion
+        column: 3
+        row: 0
+        kind: plain
+    edges:
+      - from: sys
+        to: worker
+        conditional: false
+      - from: nvml
+        to: worker
+        conditional: false
+      - from: ping
+        to: worker
+        conditional: false
+      - from: worker
+        to: state
+        conditional: false
+      - from: keys
+        to: state
+        conditional: false
+      - from: state
+        to: ui
+        conditional: false
+      - from: state
+        to: diag
+        conditional: false
+  screenshot:
+    alt: ''
+    caption: ''
+  technologies:
+    - name: Rust
+      use: The Windows and Linux version
+    - name: eframe, egui
+      use: Window and drawing
+    - name: nvml-wrapper
+      use: GPU readings inside the process
+    - name: sysinfo
+      use: Processor, memory, network and processes
+    - name: x11rb
+      use: Hotkeys and window hints on Linux
+    - name: windows-sys
+      use: Hotkeys, battery and media titles on Windows
+    - name: Python, PySide6
+      use: The original Windows version
+  challenges:
+    - title: Staying on top on Linux
+      challenge: Under Wayland the overlay could not ask to stay above other windows.
+      solution: The app starts under XWayland when it is available, and sends the X11 “above” and “sticky” window hints there.
+      snippet:
+        title: ''
+        file: ''
+        url: ''
+        code: ''
+    - title: Sensors that block
+      challenge: A latency check can wait more than a second for the network. On the interface thread, that would freeze the overlay.
+      solution: Everything that can wait runs on the worker, each with its own timer.
+      snippet:
+        title: The worker checks a timer before each slow reading
+        file: gamelap_rs/src/main.rs
+        url: https://github.com/Saisrikar20/gamelap/blob/4674ac6ceb4322d4dad36b317da0281db029e867/gamelap_rs/src/main.rs#L840-L865
+        code: |-
+          if last_cpu_temp.elapsed() >= Duration::from_secs(3) {
+              cpu_temp = platform::query_cpu_temp_c();
+              last_cpu_temp = Instant::now();
+          }
+          // …
+          if last_ping.elapsed() >= Duration::from_secs(5) {
+              ping_ms = measure_ping_ms();
+              last_ping = Instant::now();
+          }
+  decisions:
+    - title: Ask the driver directly
+      body: The Python version starts nvidia-smi for each GPU reading, which typically takes 50 to 150 ms. The Rust version calls NVML inside its own process, typically in under 0.5 ms.
+      cost: NVML covers NVIDIA cards. On Linux the app falls back to a system file for GPU load and has no temperature.
+      snippet:
+        title: GPU load and temperature, with no new process
+        file: gamelap_rs/src/main.rs
+        url: https://github.com/Saisrikar20/gamelap/blob/4674ac6ceb4322d4dad36b317da0281db029e867/gamelap_rs/src/main.rs#L720-L729
+        code: |-
+          fn query_gpu(nvml: Option<&Nvml>) -> (Option<f32>, Option<f32>) {
+              if let Some(n) = nvml {
+                  if let Ok(dev) = n.device_by_index(0) {
+                      let load = dev.utilization_rates().ok().map(|u| u.gpu as f32);
+                      let temp = dev.temperature(TemperatureSensor::Gpu).ok().map(|t| t as f32);
+                      if load.is_some() || temp.is_some() {
+                          return (load, temp);
+                      }
+                  }
+              }
+    - title: A window, not a hook
+      body: GameLap is an ordinary transparent window. It does not inject anything into DirectX or Vulkan, so it never touches the game.
+      cost: Games have to run in borderless windowed mode. Exclusive fullscreen covers the overlay.
+      snippet:
+        title: ''
+        file: ''
+        url: ''
+        code: ''
+    - title: One platform module per system
+      body: Windows and Linux code sit behind the same set of functions. The rest of the program does not know which one it is on.
+      cost: Every new feature has to be written twice at that layer.
+      snippet:
+        title: ''
+        file: ''
+        url: ''
+        code: ''
+  results:
+    summary: The Rust version uses a fraction of the memory and starts almost at once.
+    rows:
+      - label: Memory
+        value: 10–18 MB
+        note: 'Python: 72.7 MB, measured'
+      - label: Processor, steady
+        value: under 0.2%
+        note: 'Python: about 1%'
+      - label: One GPU reading
+        value: under 0.5 ms
+        note: 'Python: about 50–150 ms'
+      - label: Start-up
+        value: under 50 ms
+        note: 'Python: about 2.5 s'
+    source: Project README. Only the Python memory figure is marked there as measured. The others are given as typical values.
+  limits:
+    - Frame rate needs RivaTuner Statistics Server, and works only on Windows.
