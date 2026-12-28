@@ -6,7 +6,6 @@ import { FileText } from 'lucide-react';
 import {
   CredlyIcon,
   GithubIcon,
-  InstagramIcon,
   LeetCodeIcon,
   LinkedinIcon,
   TryHackMeIcon,
@@ -14,8 +13,10 @@ import {
 } from '@/components/ui/BrandIcons';
 import { SkillSphere } from '@/components/site/SkillSphere';
 import { BadgeRow } from '@/components/site/BadgeRow';
-import { BadgeShowcase } from '@/components/site/BadgeShowcase';
 import { SelectedWork } from '@/components/site/SelectedWork';
+import { ExperienceTree, type TimelineNode } from '@/components/site/ExperienceTree';
+import { GitHubHeatmap } from '@/components/site/GitHubHeatmap';
+import { CertificateShowcase, type CredentialItem } from '@/components/site/CertificateShowcase';
 import StrokeText from '@/components/site/StrokeText';
 import GlassIcons from '@/components/site/GlassIcons';
 import { JsonLd } from '@/components/site/JsonLd';
@@ -68,13 +69,25 @@ const CERT_CAROUSEL = [
   },
 ];
 
+const CERT_IMAGE_MAP: Record<string, string> = {
+  'google-cybersecurity': '/certs/Screenshot 2026-04-19 152548.png',
+  'ibm-python-ds-ai': '/certs/Screenshot 2026-04-19 152940.png',
+  'ibm-ethical-hacking-kali': '/certs/Screenshot 2026-04-19 152916.png',
+  'linkedin-intro-ai': '/certs/Screenshot 2026-04-19 153417.png',
+  'ml-foundations-calculus': '/certs/Screenshot 2026-04-19 153450.png',
+  'skillup-ethical-hacking': '/certs/Screenshot 2026-04-19 152652.png',
+};
+
 const BADGE_CERT_SLUGS = new Set(['google-cloud-badges', 'snowflake-data-warehousing']);
 
-const Out = ({ href, children }: { href: string; children: React.ReactNode }) => (
-  <a href={href} target="_blank" rel="noopener noreferrer">
-    {children} <ArrowUpRight />
-  </a>
-);
+function issuerGroupFor(issuer: string): CredentialItem['issuerGroup'] {
+  const s = issuer.toLowerCase();
+  if (s.includes('google')) return 'Google';
+  if (s.includes('ibm')) return 'IBM';
+  if (s.includes('snowflake')) return 'Snowflake';
+  if (s.includes('linkedin')) return 'LinkedIn';
+  return 'Cisco & Security';
+}
 
 export default async function HomePage() {
   const [projects, skills, experience, education, certs, badges, about, settings] = await Promise.all([
@@ -91,8 +104,67 @@ export default async function HomePage() {
   // The name in the heading carries the one accent colour.
   const [greeting, name] = settings.heroHeading.split(/(?=Sai Srikar)/);
   const visibleCerts = certs.filter(({ slug }) => !BADGE_CERT_SLUGS.has(slug));
+  const certItems: CredentialItem[] = visibleCerts.map(({ slug, entry: c }) => ({
+    id: `cert-${slug}`,
+    kind: 'certificate',
+    title: c.title,
+    issuer: c.issuer,
+    issuerGroup: issuerGroupFor(c.issuer),
+    date: c.date,
+    description: c.description || undefined,
+    image: CERT_IMAGE_MAP[slug],
+    url: c.credentialUrl || undefined,
+  }));
+  const badgeItems: CredentialItem[] = badges.map(({ slug, entry: b }) => {
+    const [rawIssuer, rawDate] = b.issuer.split('·').map((s) => s.trim());
+    return {
+      id: `badge-${slug}`,
+      kind: 'badge',
+      title: b.title,
+      issuer: rawIssuer || b.issuer,
+      issuerGroup: issuerGroupFor(b.issuer),
+      date: rawDate || '',
+      image: b.image,
+      url: b.url || undefined,
+    };
+  });
+  const allCredentials: CredentialItem[] = [...certItems, ...badgeItems];
+  const featuredIds = [
+    'cert-google-cybersecurity',
+    'cert-ibm-python-ds-ai',
+    'badge-snowflake-hands-on-essentials-data-warehousing',
+  ];
+  const featuredCredentials = featuredIds
+    .map((id) => allCredentials.find((item) => item.id === id))
+    .filter((item): item is CredentialItem => Boolean(item));
+  const previewThumbs = badgeItems.slice(0, 4);
+  const highlightsFor = (slug: string): string[] => {
+    if (slug === 'ai-ml-associate') {
+      return [
+        'Built the DEVs P2P peer-to-peer student learning platform (learn.devsrec.com).',
+        'Mentor the club AI and Machine Learning track across campus workshops and builds.',
+        'Engineered HackMentor AI prompt-injection firewall, presentation parser, and evaluation workspace.',
+      ];
+    }
+    if (slug === 'mitsuba-internship') {
+      return [
+        'One-month engineering internship focused on AI and software engineering (Dec 1 – Dec 31, 2026).',
+      ];
+    }
+    if (slug === 'btech-ai-ds') {
+      return [
+        'B.Tech in Artificial Intelligence and Data Science at Rajalakshmi Engineering College, Chennai.',
+        'CGPA 8.98 / 10 after semester 2.',
+      ];
+    }
+    if (slug === 'cbse-class-12') {
+      return ['Velammal New Gen School, Chennai (2023 – 2025).', '472 / 500 board aggregate with full marks in Computer Science.'];
+    }
+    return ['Velammal New Gen School, Chennai (2017 – 2023).', '457 / 500 secondary board aggregate.'];
+  };
+
   // Ordered oldest (left) -> newest (right) along the landscape branching trunk.
-  const timelineNodes = [
+  const timelineNodes: TimelineNode[] = [
     ...experience.map(({ slug, entry: e }) => ({
       slug,
       kind: 'Experience' as const,
@@ -102,6 +174,7 @@ export default async function HomePage() {
       place: e.organisation,
       score: '',
       description: e.description,
+      highlights: highlightsFor(slug),
     })),
     ...education.map(({ slug, entry: e }) => ({
       slug,
@@ -112,6 +185,7 @@ export default async function HomePage() {
       place: e.institution,
       score: e.score,
       description: e.description,
+      highlights: highlightsFor(slug),
     })),
   ].reverse();
   const social = [
@@ -121,7 +195,6 @@ export default async function HomePage() {
     { label: 'LeetCode', url: 'https://leetcode.com/u/saisrikar07/', handle: '@saisrikar07', color: '#ffa116', icon: <LeetCodeIcon size={26} /> },
     { label: 'TryHackMe', url: 'https://tryhackme.com/p/saisrikar', handle: 'saisrikar', color: '#c11111', icon: <TryHackMeIcon size={28} /> },
     { label: 'X', url: settings.xUrl, handle: '@saisrikar07', color: '#71717a', icon: <XIcon size={24} /> },
-    { label: 'Instagram', url: settings.instagramUrl, handle: '@__saisrikar__', color: '#e1306c', icon: <InstagramIcon size={28} /> },
   ].filter((item) => Boolean(item.url));
 
   return (
@@ -142,14 +215,12 @@ export default async function HomePage() {
             <StrokeText
               text={greeting.trim()}
               className="stroke-hero-line"
-              strokeColor="var(--accent)"
+              strokeColor="var(--text)"
               fillColor="var(--text)"
               strokeWidth={1.35}
               drawDuration={1.1}
               fillDelay={0.08}
               stagger={0.045}
-              shadow
-              shadowColor="var(--accent)"
               hoverRedraw
             />
             {name && (
@@ -201,6 +272,7 @@ export default async function HomePage() {
             featured: p.featured !== false,
           }))}
         />
+        <GitHubHeatmap githubUrl={settings.githubUrl} />
       </section>
 
       <section id="about" className="wrap">
@@ -230,18 +302,10 @@ export default async function HomePage() {
 
             <div className="about-left-foot">
               <dl className="about-facts">
-                <div className="surface-card"><dt>Based in</dt><dd>Chennai, India</dd></div>
-                <div className="surface-card"><dt>Graduating</dt><dd>2029</dd></div>
-                <div className="surface-card"><dt>Honours</dt><dd>Cybersecurity</dd></div>
+                <div><dt>Based in</dt><dd>Chennai, India</dd></div>
+                <div><dt>Graduating</dt><dd>2029</dd></div>
+                <div><dt>Degree</dt><dd>B.Tech AI &amp; DS</dd></div>
               </dl>
-              {about.learning && (
-                <p className="about-learning">
-                  <i className="branch-live-dot" aria-hidden="true" />
-                  <span>
-                    <strong>Exploring now:</strong> {about.learning}
-                  </span>
-                </p>
-              )}
             </div>
           </div>
 
@@ -259,68 +323,17 @@ export default async function HomePage() {
 
       <section id="experience" className="wrap">
         <h2 data-reveal="">Experience and education</h2>
-        <div
-          className="branch-tree"
-          style={{ '--cols': timelineNodes.length } as React.CSSProperties}
-          data-reveal=""
-        >
-          <div className="branch-trunk" aria-hidden="true" />
-
-          {timelineNodes.map((node, i) => {
-            const isTop = i % 2 === 0;
-            return (
-              <article
-                key={node.slug}
-                className={`surface-card branch-node ${isTop ? 'branch-node-top' : 'branch-node-bottom'} ${node.isExp ? 'branch-node-active' : ''}`}
-                style={{ '--col': i + 1, '--d': `${80 + i * 75}ms` } as React.CSSProperties}
-              >
-                <div className="branch-meta">
-                  <span className={`branch-kind ${node.isExp ? 'branch-kind-exp' : ''}`}>
-                    {node.isExp && <i className="branch-live-dot" aria-hidden="true" />}
-                    {node.kind}
-                  </span>
-                  <span className="timeline-period">{node.period}</span>
-                </div>
-                <h3>{node.title}</h3>
-                <p className="timeline-place">{node.place}</p>
-                {(node.score || node.description) && (
-                  <p className="timeline-copy">
-                    {node.score && <strong className="timeline-score">{node.score}</strong>}
-                    {node.score && node.description ? ' — ' : ''}
-                    {node.description}
-                  </p>
-                )}
-              </article>
-            );
-          })}
-        </div>
+        <ExperienceTree nodes={timelineNodes} />
       </section>
 
       <section id="certificates" className="wrap">
-        <h2 data-reveal="">Certificates</h2>
+        <h2 data-reveal="">Certificates &amp; badges</h2>
         <BadgeRow badges={CERT_CAROUSEL} />
-        <ul className="rows certs-grid">
-          {visibleCerts.map(({ slug, entry: c }, i) => (
-            <li key={slug} data-reveal="" style={{ '--d': `${i * 45}ms` } as React.CSSProperties}>
-              <p className="muted">{c.date}</p>
-              <div>
-                <h3>{c.credentialUrl ? <Out href={c.credentialUrl}>{c.title}</Out> : c.title}</h3>
-                <p className="muted">{c.issuer}</p>
-              </div>
-            </li>
-          ))}
-        </ul>
-        <div data-reveal="" style={{ '--d': '120ms' } as React.CSSProperties}>
-          <BadgeShowcase
-            badges={badges.map(({ slug, entry: b }) => ({
-              slug,
-              title: b.title,
-              issuer: b.issuer,
-              image: b.image,
-              url: b.url,
-            }))}
-          />
-        </div>
+        <CertificateShowcase
+          featured={featuredCredentials}
+          allItems={allCredentials}
+          previewThumbs={previewThumbs}
+        />
       </section>
 
       <section id="contact" className="wrap" data-reveal="">

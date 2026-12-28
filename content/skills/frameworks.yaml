@@ -10,9 +10,12 @@ skills:
   - Scikit-learn
   - LangChain
   - LangGraph
+  - Pydantic
   - Librosa
   - NumPy
   - Pandas
   - Polars
   - Matplotlib
+  - egui
+  - Vite
 order: 2

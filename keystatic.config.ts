@@ -195,7 +195,7 @@ export default config({
         name: fields.text({ label: 'Full Name', defaultValue: 'Sai Srikar B' }),
         title: fields.text({
           label: 'Title / Subtitle',
-          defaultValue: 'AI & Data Science Student · Cybersecurity Honours',
+          defaultValue: 'AI & Data Science Student',
         }),
         heroEyebrow: fields.text({
           label: 'Hero Eyebrow Text',
@@ -230,7 +230,7 @@ export default config({
           label: 'First Paragraph',
           multiline: true,
           defaultValue:
-            "I'm a B.Tech student specializing in AI & Data Science (Honours in Cybersecurity), curious about how intelligent systems learn, adapt, and scale. I build precise, efficient solutions grounded in strong technical fundamentals.",
+            "I'm a B.Tech student in AI & Data Science, curious about how intelligent systems learn, adapt, and scale. I build precise, efficient solutions grounded in strong technical fundamentals.",
         }),
         paragraph2: fields.text({
           label: 'Second Paragraph',

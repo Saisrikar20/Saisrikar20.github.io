@@ -2,32 +2,9 @@
 
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import createGlobe, { type COBEOptions } from 'cobe';
-import {
-  Bot,
-  Boxes,
-  Cloud,
-  Code2,
-  Cpu,
-  Database,
-  FileCode2,
-  FileText,
-  Flame,
-  GitBranch,
-  Globe,
-  Layers,
-  LayoutGrid,
-  Lock,
-  Network,
-  Radar,
-  Server,
-  ShieldAlert,
-  ShieldCheck,
-  Snowflake,
-  Sparkles,
-  Terminal,
-  Waves,
-  Wrench,
-} from 'lucide-react';
+import { AI_RELEVANT_SKILLS } from '@/lib/aiSkills';
+import { TechLogo } from '@/components/ui/TechLogos';
+import { Globe, LayoutGrid } from 'lucide-react';
 
 export type SkillGroup = {
   slug: string;
@@ -41,46 +18,9 @@ type SphereNode = {
   slug: string;
 };
 
-/** Maps each skill to a sharp vector icon matching its domain. */
+/** Delegates skill icons to official Simple Icons brand marks with domain fallbacks. */
 function SkillVectorIcon({ name, category }: { name: string; category: string }) {
-  const n = name.toLowerCase();
-  const c = category.toLowerCase();
-  const props = { size: 14, strokeWidth: 1.85, 'aria-hidden': true as const };
-
-  if (n.includes('python')) return <Code2 {...props} />;
-  if (n.includes('rust')) return <Cpu {...props} />;
-  if (n.includes('typescript') || n === 'c' || n === 'java') return <FileCode2 {...props} />;
-  if (n.includes('sql') || n.includes('postgres') || n.includes('sqlite') || n.includes('chroma')) {
-    return <Database {...props} />;
-  }
-  if (n.includes('snowflake')) return <Snowflake {...props} />;
-  if (n.includes('pytorch') || n.includes('tensorflow')) return <Flame {...props} />;
-  if (n.includes('scikit') || n.includes('numpy') || n.includes('pandas') || n.includes('polars') || n.includes('matplotlib')) {
-    return <Boxes {...props} />;
-  }
-  if (n.includes('langchain') || n.includes('langgraph') || n.includes('ollama')) return <Bot {...props} />;
-  if (n.includes('docling')) return <FileText {...props} />;
-  if (n.includes('next') || n.includes('react') || n.includes('tailwind') || n.includes('streamlit') || n.includes('playwright')) {
-    return <Globe {...props} />;
-  }
-  if (n.includes('fastapi') || n.includes('flask')) return <Server {...props} />;
-  if (n.includes('librosa')) return <Waves {...props} />;
-  if (n.includes('google cloud') || n.includes('vertex') || n.includes('gemini')) return <Cloud {...props} />;
-  if (n.includes('prompt')) return <ShieldAlert {...props} />;
-  if (n.includes('air-gapped') || n.includes('metasploit') || n.includes('kali') || n.includes('tryhackme')) {
-    return <ShieldCheck {...props} />;
-  }
-  if (n.includes('wireshark')) return <Network {...props} />;
-  if (n.includes('nmap')) return <Radar {...props} />;
-  if (n.includes('docker')) return <Boxes {...props} />;
-  if (n.includes('git')) return <GitBranch {...props} />;
-  if (n.includes('bash') || n.includes('linux') || n.includes('virtualbox')) return <Terminal {...props} />;
-  if (n.includes('vs code')) return <Code2 {...props} />;
-
-  if (c.includes('language')) return <Terminal {...props} />;
-  if (c.includes('framework')) return <Layers {...props} />;
-  if (c.includes('security')) return <Lock {...props} />;
-  return <Wrench {...props} />;
+  return <TechLogo name={name} size={14} category={category} />;
 }
 
 const GOLDEN_ANGLE = Math.PI * (3 - Math.sqrt(5));
@@ -215,10 +155,11 @@ function shortLabel(category: string) {
   return category;
 }
 
-/** Interactive 3D Earth-style Fibonacci skill globe with hover-pause, drag, and plain-grid toggle. */
+/** Interactive 3D Earth-style Fibonacci skill globe with a clean developer hairline list as default. */
 export function SkillSphere({ groups }: { groups: SkillGroup[] }) {
-  const [view, setView] = useState<'globe' | 'plain'>('globe');
-  const [filter, setFilter] = useState<string>('all');
+  const [view, setView] = useState<'globe' | 'plain'>('plain');
+  const [scope, setScope] = useState<'ai' | 'all'>('ai');
+  const [categoryFilter, setCategoryFilter] = useState<string>('all');
   const [hovered, setHovered] = useState<SphereNode | null>(null);
   const [isPaused, setIsPaused] = useState(false);
 
@@ -231,17 +172,35 @@ export function SkillSphere({ groups }: { groups: SkillGroup[] }) {
 
   const totalCount = useMemo(() => groups.reduce((acc, g) => acc + g.skills.length, 0), [groups]);
 
+  const aiGroups = useMemo(
+    () =>
+      groups
+        .map((g) => ({
+          ...g,
+          skills: g.skills.filter((s) => AI_RELEVANT_SKILLS.has(s)),
+        }))
+        .filter((g) => g.skills.length > 0),
+    [groups],
+  );
+
+  const aiCount = useMemo(() => aiGroups.reduce((acc, g) => acc + g.skills.length, 0), [aiGroups]);
+
+  const activeGroups = scope === 'ai' ? aiGroups : groups;
+
   const nodes = useMemo<SphereNode[]>(() => {
-    const list =
-      filter === 'all'
-        ? groups.flatMap((g) => g.skills.map((name) => ({ name, category: g.category, slug: g.slug })))
-        : (groups.find((g) => g.slug === filter)?.skills ?? []).map((name) => ({
-            name,
-            category: groups.find((g) => g.slug === filter)?.category ?? '',
-            slug: filter,
-          }));
-    return list;
-  }, [filter, groups]);
+    itemRefs.current = [];
+    if (scope === 'ai' || categoryFilter === 'all') {
+      return activeGroups.flatMap((g) =>
+        g.skills.map((name) => ({ name, category: g.category, slug: g.slug })),
+      );
+    }
+    const found = groups.find((g) => g.slug === categoryFilter);
+    return (found?.skills ?? []).map((name) => ({
+      name,
+      category: found?.category ?? '',
+      slug: categoryFilter,
+    }));
+  }, [activeGroups, categoryFilter, groups, scope]);
 
   // Precompute Fibonacci golden-spiral coordinates on the unit sphere.
   const basePoints = useMemo(() => {
@@ -454,40 +413,43 @@ export function SkillSphere({ groups }: { groups: SkillGroup[] }) {
   return (
     <div id="skills" className="sphere-wrap">
       <div className="sphere-head">
-        {view === 'globe' ? (
-          <div className="sphere-tabs" role="tablist" aria-label="Filter skills on globe">
-            <button
-              type="button"
-              role="tab"
-              aria-selected={filter === 'all'}
-              className="sphere-tab"
-              data-active={filter === 'all'}
-              onClick={() => setFilter('all')}
-            >
-              <Sparkles size={13} strokeWidth={1.75} aria-hidden="true" />
-              All <span>{totalCount}</span>
-            </button>
-            {groups.map((g) => (
-              <button
-                key={g.slug}
-                type="button"
-                role="tab"
-                aria-selected={filter === g.slug}
-                className="sphere-tab"
-                data-active={filter === g.slug}
-                onClick={() => setFilter(g.slug)}
-              >
-                {shortLabel(g.category)} <span>{g.skills.length}</span>
-              </button>
-            ))}
-          </div>
-        ) : (
-          <p className="sphere-plain-meta">
-            Technical stack · <span>{totalCount} skills</span>
-          </p>
-        )}
+        <div className="sphere-tabs" role="group" aria-label="Skill stack scope">
+          <button
+            type="button"
+            className="sphere-tab"
+            data-active={scope === 'ai'}
+            aria-pressed={scope === 'ai'}
+            onClick={() => {
+              setScope('ai');
+              setCategoryFilter('all');
+            }}
+          >
+            AI stack <span>{aiCount}</span>
+          </button>
+          <button
+            type="button"
+            className="sphere-tab"
+            data-active={scope === 'all'}
+            aria-pressed={scope === 'all'}
+            onClick={() => {
+              setScope('all');
+              setCategoryFilter('all');
+            }}
+          >
+            All skills <span>{totalCount}</span>
+          </button>
+        </div>
 
         <div className="sphere-view-toggle" role="group" aria-label="Technical skills display mode">
+          <button
+            type="button"
+            className="sphere-view-btn"
+            aria-pressed={view === 'plain'}
+            onClick={() => setView('plain')}
+          >
+            <LayoutGrid size={13} strokeWidth={1.85} aria-hidden="true" />
+            <span>Stack</span>
+          </button>
           <button
             type="button"
             className="sphere-view-btn"
@@ -497,17 +459,36 @@ export function SkillSphere({ groups }: { groups: SkillGroup[] }) {
             <Globe size={13} strokeWidth={1.85} aria-hidden="true" />
             <span>Globe</span>
           </button>
-          <button
-            type="button"
-            className="sphere-view-btn"
-            aria-pressed={view === 'plain'}
-            onClick={() => setView('plain')}
-          >
-            <LayoutGrid size={13} strokeWidth={1.85} aria-hidden="true" />
-            <span>Plain</span>
-          </button>
         </div>
       </div>
+
+      {scope === 'all' && view === 'globe' && (
+        <div className="sphere-tabs sphere-subtabs" role="tablist" aria-label="Filter all skills by category">
+          <button
+            type="button"
+            role="tab"
+            aria-selected={categoryFilter === 'all'}
+            className="sphere-tab sphere-subtab"
+            data-active={categoryFilter === 'all'}
+            onClick={() => setCategoryFilter('all')}
+          >
+            All <span>{totalCount}</span>
+          </button>
+          {groups.map((g) => (
+            <button
+              key={g.slug}
+              type="button"
+              role="tab"
+              aria-selected={categoryFilter === g.slug}
+              className="sphere-tab sphere-subtab"
+              data-active={categoryFilter === g.slug}
+              onClick={() => setCategoryFilter(g.slug)}
+            >
+              {shortLabel(g.category)} <span>{g.skills.length}</span>
+            </button>
+          ))}
+        </div>
+      )}
 
       {view === 'globe' ? (
         <>
@@ -556,23 +537,25 @@ export function SkillSphere({ groups }: { groups: SkillGroup[] }) {
                 <strong>{hovered.name}</strong>
               </>
             ) : isPaused ? (
-              <span>Paused · Drag to rotate · {nodes.length} skills</span>
+              <span>
+                Paused · Drag to rotate · {nodes.length} {scope === 'ai' ? 'AI skills' : 'skills'}
+              </span>
             ) : (
-              <span><span className="hover-only">Hover to pause · </span>Drag to rotate · {nodes.length} skills</span>
+              <span>
+                <span className="hover-only">Hover to pause · </span>Drag to rotate · {nodes.length}{' '}
+                {scope === 'ai' ? 'AI skills' : 'skills'}
+              </span>
             )}
           </div>
         </>
       ) : (
-        <div className="stack-plain-grid">
-          {groups.map((g) => (
-            <article
-              key={g.slug}
-              className="surface-card stack-plain-card"
-              aria-label={g.category}
-            >
-              <header className="stack-plain-head">
+        <div className="stack-dev-list">
+          {activeGroups.map((g, idx) => (
+            <section key={g.slug} className="stack-dev-row" aria-label={g.category}>
+              <header className="stack-dev-head">
+                <span className="stack-dev-idx">{String(idx + 1).padStart(2, '0')}</span>
                 <h3>{g.category}</h3>
-                <span>{g.skills.length}</span>
+                <span className="stack-dev-count">{g.skills.length}</span>
               </header>
               <ul className="stack-plain-chips">
                 {g.skills.map((skill) => (
@@ -584,7 +567,7 @@ export function SkillSphere({ groups }: { groups: SkillGroup[] }) {
                   </li>
                 ))}
               </ul>
-            </article>
+            </section>
           ))}
         </div>
       )}

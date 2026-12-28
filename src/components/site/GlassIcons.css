@@ -279,8 +279,12 @@
 
 @media (hover: none), (pointer: coarse), (max-width: 799px) {
   .glass-icons {
-    gap: 3.25rem 1.75rem;
-    padding-bottom: 2.5rem;
+    gap: 2.75rem 1.25rem;
+    padding-bottom: 2.25rem;
+  }
+  .glass-icon-item {
+    width: min(var(--gi-size, 82px), 17vw);
+    height: min(var(--gi-size, 82px), 17vw);
   }
   .glass-icons[data-labels='hover'] .glass-icon__label {
     opacity: 0.92;

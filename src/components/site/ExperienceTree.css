@@ -1,0 +1,100 @@
+.branch-node-btn {
+  appearance: none;
+  text-align: left;
+  cursor: pointer;
+  width: 100%;
+  font: inherit;
+  color: inherit;
+}
+
+.branch-expand-hint {
+  margin-top: auto;
+  padding-top: 0.35rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  font: 500 0.72rem/1 var(--mono);
+  color: var(--muted);
+  transition: color 200ms var(--ease);
+}
+
+.branch-node-btn:hover .branch-expand-hint,
+.branch-node-btn:focus-visible .branch-expand-hint {
+  color: var(--accent-text);
+}
+
+.exp-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 120;
+  display: grid;
+  place-items: center;
+  padding: clamp(1rem, 4vw, 2.5rem);
+  background: rgba(0, 0, 0, 0.65);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  animation: term-fade 180ms var(--ease);
+}
+
+.exp-modal {
+  width: min(36rem, 100%);
+  max-height: 85vh;
+  overflow-y: auto;
+  padding: clamp(1.35rem, 3vw, 2rem);
+  border-radius: 18px;
+  border: 1px solid var(--line);
+  background: color-mix(in srgb, var(--bg) 94%, var(--soft));
+  box-shadow: 0 28px 80px -20px rgba(0, 0, 0, 0.75), 0 0 0 1px rgba(var(--accent-rgb), 0.16);
+  display: grid;
+  gap: 1rem;
+  animation: term-pop 220ms var(--ease);
+}
+
+.exp-modal-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.exp-modal-head h3 {
+  font-size: clamp(1.35rem, 1.1rem + 0.8vw, 1.75rem);
+  line-height: 1.2;
+}
+
+.exp-modal-place {
+  color: var(--text);
+  font-weight: 500;
+  font-size: 1rem;
+}
+
+.exp-modal-score {
+  font: 500 0.85rem/1.4 var(--mono);
+  color: var(--accent-text);
+}
+
+.exp-modal-bullets {
+  display: grid;
+  gap: 0.6rem;
+  padding-top: 0.65rem;
+  border-top: 1px solid var(--line);
+}
+
+.exp-modal-bullets li {
+  position: relative;
+  padding-left: 1.1rem;
+  color: var(--muted);
+  font-size: 0.95rem;
+  line-height: 1.55;
+}
+
+.exp-modal-bullets li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0.58em;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--accent);
+}
