@@ -280,7 +280,7 @@ export function SkillSphere({ groups }: { groups: SkillGroup[] }) {
 
     const measureEarthBox = () => {
       const rect = stage.getBoundingClientRect();
-      return Math.max(220, Math.round(Math.min(rect.width, rect.height) * 0.72));
+      return Math.max(140, Math.round(Math.min(rect.width, rect.height) * 0.72));
     };
 
     let earthBox = measureEarthBox();
@@ -313,7 +313,7 @@ export function SkillSphere({ groups }: { groups: SkillGroup[] }) {
       const size = Math.min(rect.width, rect.height);
       if (size <= 0) return;
 
-      const nextEarthBox = Math.max(220, Math.round(size * 0.72));
+      const nextEarthBox = Math.max(140, Math.round(size * 0.72));
       if (Math.abs(nextEarthBox - earthBox) > 2) {
         earthBox = nextEarthBox;
         earthHost.style.width = `${earthBox}px`;
@@ -331,6 +331,9 @@ export function SkillSphere({ groups }: { groups: SkillGroup[] }) {
       const cosY = Math.cos(rotY);
       const sinY = Math.sin(rotY);
 
+      // Read every width before writing any style, so the loop never forces a reflow.
+      const widths = basePoints.map((_, i) => itemRefs.current[i]?.offsetWidth ?? 0);
+
       for (let i = 0; i < basePoints.length; i++) {
         const p = basePoints[i];
         const x1 = p.x * cosY - p.z * sinY;
@@ -341,11 +344,13 @@ export function SkillSphere({ groups }: { groups: SkillGroup[] }) {
         const perspective = 2.6 / (2.6 - z2 * 0.85);
         const dx = x1 * orbitR * perspective;
         const dy = y2 * orbitR * perspective;
-        const px = cx + dx;
-        const py = cy + dy;
-
         const depth = (z2 + 1) / 2;
         const scale = 0.68 + depth * 0.36;
+        // Keep the whole label inside the stage on narrow screens.
+        const half = Math.min(cx, (widths[i] * scale) / 2 + 2);
+        const px = Math.min(rect.width - half, Math.max(half, cx + dx));
+        const py = cy + dy;
+
         const occludedBehindEarth = z2 < 0 && Math.hypot(dx, dy) < earthR * 0.96;
         const alpha = occludedBehindEarth
           ? 0.03
@@ -357,6 +362,7 @@ export function SkillSphere({ groups }: { groups: SkillGroup[] }) {
         if (el) {
           el.style.transform = `translate3d(${px.toFixed(1)}px, ${py.toFixed(1)}px, 0) translate(-50%, -50%) scale(${scale.toFixed(3)})`;
           el.style.opacity = alpha.toFixed(3);
+          el.dataset.back = String(z2 < 0);
           // Back-orbit skills render behind Earth canvas (zIndex 2), front-orbit in front (zIndex >= 10)
           el.style.zIndex = z2 < 0 ? '1' : String(10 + Math.round(depth * 90));
           el.style.pointerEvents = z2 >= -0.15 && !occludedBehindEarth ? 'auto' : 'none';
@@ -428,6 +434,7 @@ export function SkillSphere({ groups }: { groups: SkillGroup[] }) {
     stage.addEventListener('pointerdown', onPointerDown);
     window.addEventListener('pointermove', onPointerMove, { passive: true });
     window.addEventListener('pointerup', onPointerUp);
+    window.addEventListener('pointercancel', onPointerUp);
     stage.addEventListener('pointerenter', onPointerEnter);
     stage.addEventListener('pointerleave', onPointerLeave);
 
@@ -437,6 +444,7 @@ export function SkillSphere({ groups }: { groups: SkillGroup[] }) {
       stage.removeEventListener('pointerdown', onPointerDown);
       window.removeEventListener('pointermove', onPointerMove);
       window.removeEventListener('pointerup', onPointerUp);
+      window.removeEventListener('pointercancel', onPointerUp);
       stage.removeEventListener('pointerenter', onPointerEnter);
       stage.removeEventListener('pointerleave', onPointerLeave);
       globe.destroy();
@@ -550,7 +558,7 @@ export function SkillSphere({ groups }: { groups: SkillGroup[] }) {
             ) : isPaused ? (
               <span>Paused · Drag to rotate · {nodes.length} skills</span>
             ) : (
-              <span>Hover to pause · Drag to rotate · {nodes.length} skills</span>
+              <span><span className="hover-only">Hover to pause · </span>Drag to rotate · {nodes.length} skills</span>
             )}
           </div>
         </>

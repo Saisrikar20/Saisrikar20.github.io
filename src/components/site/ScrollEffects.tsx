@@ -53,6 +53,15 @@ export function ScrollEffects() {
     const html = document.documentElement;
     if (isHome) {
       html.classList.add('snap-page');
+      const nav = performance.getEntriesByType?.('navigation')[0] as
+        | PerformanceNavigationTiming
+        | undefined;
+      if (nav?.type === 'reload') {
+        if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+        if (window.location.hash) history.replaceState(null, '', '/');
+        window.scrollTo(0, 0);
+        setActiveId('home');
+      }
     } else {
       html.classList.remove('snap-page');
     }
@@ -241,7 +250,7 @@ export function ScrollEffects() {
         cancelAnim();
         cancelAnim = animateScrollTo(getSectionTop(target), 620);
       }
-      history.replaceState(null, '', `/#${id}`);
+      history.replaceState(null, '', '/');
     };
 
     if (isHome) {

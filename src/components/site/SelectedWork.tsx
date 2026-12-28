@@ -12,6 +12,7 @@ import {
   ShieldCheck,
 } from 'lucide-react';
 import { ArrowUpRight, Plus } from './icons';
+import './SelectedWork.css';
 
 export type WorkItem = {
   slug: string;
@@ -37,60 +38,149 @@ function ProjectIcon({ slug }: { slug: string }) {
   return <Code2 {...props} />;
 }
 
-/** Editorial hairline project ledger + expandable repository archive. */
+function getScopeLabel(slug: string) {
+  return slug.includes('hackmentor') ? 'DEVS REC' : 'Offline local';
+}
+
+/** Editorial bento-ledger hybrid + expandable repository archive. */
 export function SelectedWork({ projects }: { projects: WorkItem[] }) {
   const [moreOpen, setMoreOpen] = useState(false);
 
   const featured = projects.filter((p) => p.featured);
+  const tier1 = featured.slice(0, 2);
+  const tier2 = featured.slice(2);
   const more = projects.filter((p) => !p.featured);
 
   return (
     <div className="work-merged">
-      <ol className="work-ledger">
-        {featured.map((p, i) => (
-          <li
-            key={p.slug}
-            className="work-row"
-            data-reveal=""
-            style={{ '--d': `${i * 55}ms` } as React.CSSProperties}
-          >
-            <span className="work-row-num">{String(i + 1).padStart(2, '0')}</span>
+      {tier1.length > 0 && (
+        <div className="work-bento">
+          {tier1.map((p, i) => {
+            const visibleTech = p.techStack.slice(0, 4);
+            const extraCount = p.techStack.length - visibleTech.length;
 
-            <div className="work-row-title">
-              <span className="work-row-icon">
-                <ProjectIcon slug={p.slug} />
-              </span>
-              <div>
-                <h3>{p.title}</h3>
-                {p.tagline && <p className="work-tagline">{p.tagline}</p>}
-              </div>
-            </div>
+            return (
+              <article
+                key={p.slug}
+                className="surface-card work-bento-card"
+                data-reveal=""
+                style={{ '--d': `${i * 65}ms` } as React.CSSProperties}
+              >
+                <div className="work-bento-head">
+                  <div className="work-bento-identity">
+                    <span className="work-bento-icon">
+                      <ProjectIcon slug={p.slug} />
+                    </span>
+                    <div className="work-bento-titles">
+                      <h3>{p.title}</h3>
+                      {p.tagline && <p className="work-bento-tagline">{p.tagline}</p>}
+                    </div>
+                  </div>
+                  <span className="work-bento-num">{String(i + 1).padStart(2, '0')}</span>
+                </div>
 
-            <div className="work-row-body">
-              <p className="work-desc">{p.description}</p>
-              <p className="work-stack-line">{p.techStack.join(' · ')}</p>
-            </div>
+                <p className="work-bento-desc">{p.description}</p>
 
-            <div className="work-row-actions">
-              {p.liveUrl && (
-                <a href={p.liveUrl} target="_blank" rel="noopener noreferrer">
-                  Live <ArrowUpRight />
-                </a>
-              )}
-              {p.sourceUrl && (
-                <a href={p.sourceUrl} target="_blank" rel="noopener noreferrer">
-                  Source <ArrowUpRight />
-                </a>
-              )}
-              {!p.liveUrl && !p.sourceUrl && (
-                <span className="work-row-scope">
-                  {p.slug.includes('hackmentor') ? 'DEVS REC' : 'Offline local'}
-                </span>
-              )}
-            </div>
-          </li>
-        ))}
-      </ol>
+                <div className="work-bento-foot">
+                  <div className="work-pills">
+                    {visibleTech.map((tech) => (
+                      <span key={tech} className="work-pill">
+                        {tech}
+                      </span>
+                    ))}
+                    {extraCount > 0 && (
+                      <span className="work-pill work-pill-more">+{extraCount}</span>
+                    )}
+                  </div>
+
+                  <div className="work-bento-actions">
+                    {p.liveUrl && (
+                      <a
+                        href={p.liveUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="work-action-pill"
+                      >
+                        Live <ArrowUpRight />
+                      </a>
+                    )}
+                    {p.sourceUrl && (
+                      <a
+                        href={p.sourceUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="work-action-pill"
+                      >
+                        Source <ArrowUpRight />
+                      </a>
+                    )}
+                    {!p.liveUrl && !p.sourceUrl && (
+                      <span className="work-row-scope">{getScopeLabel(p.slug)}</span>
+                    )}
+                  </div>
+                </div>
+              </article>
+            );
+          })}
+        </div>
+      )}
+
+      {tier2.length > 0 && (
+        <ol className="work-tier2" start={tier1.length + 1}>
+          {tier2.map((p, i) => {
+            const index = tier1.length + i + 1;
+            const visibleTech = p.techStack.slice(0, 4);
+            const extraCount = p.techStack.length - visibleTech.length;
+
+            return (
+              <li
+                key={p.slug}
+                className="work-tier2-row"
+                data-reveal=""
+                style={{ '--d': `${(index - 1) * 55}ms` } as React.CSSProperties}
+              >
+                <span className="work-tier2-num">{String(index).padStart(2, '0')}</span>
+
+                <div className="work-tier2-main">
+                  <div className="work-tier2-head">
+                    <div className="work-tier2-title-wrap">
+                      <span className="work-tier2-icon">
+                        <ProjectIcon slug={p.slug} />
+                      </span>
+                      <div className="work-tier2-titles">
+                        <h3>{p.title}</h3>
+                        {p.tagline && <p className="work-tier2-tagline">{p.tagline}</p>}
+                      </div>
+                    </div>
+
+                    <div className="work-row-actions work-tier2-actions">
+                      {p.liveUrl && (
+                        <a href={p.liveUrl} target="_blank" rel="noopener noreferrer">
+                          Live <ArrowUpRight />
+                        </a>
+                      )}
+                      {p.sourceUrl && (
+                        <a href={p.sourceUrl} target="_blank" rel="noopener noreferrer">
+                          Source <ArrowUpRight />
+                        </a>
+                      )}
+                      {!p.liveUrl && !p.sourceUrl && (
+                        <span className="work-row-scope">{getScopeLabel(p.slug)}</span>
+                      )}
+                    </div>
+                  </div>
+
+                  <p className="work-tier2-desc">{p.description}</p>
+                  <p className="work-stack-line">
+                    {visibleTech.join(' · ')}
+                    {extraCount > 0 ? ` · +${extraCount}` : ''}
+                  </p>
+                </div>
+              </li>
+            );
+          })}
+        </ol>
+      )}
 
       {more.length > 0 && (
         <div className="work-more" data-reveal="">

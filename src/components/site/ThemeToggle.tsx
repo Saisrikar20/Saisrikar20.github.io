@@ -61,7 +61,7 @@ export function ThemeToggle() {
 
   const toggle = (e: React.MouseEvent<HTMLButtonElement>) => {
     const root = document.documentElement;
-    const current = targetThemeRef.current ?? (root.dataset.theme === 'dark' ? 'dark' : 'light');
+    const current = targetThemeRef.current ?? (root.dataset.theme === 'light' ? 'light' : 'dark');
     const next = current === 'dark' ? 'light' : 'dark';
     targetThemeRef.current = next;
 

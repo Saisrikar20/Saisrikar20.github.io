@@ -4,21 +4,23 @@ import { IBM_Plex_Mono, Outfit, Syne } from 'next/font/google';
 import { AnalyticsTracker } from '@/components/analytics/AnalyticsTracker';
 import { ScrollEffects } from './ScrollEffects';
 import { ThemeToggle } from './ThemeToggle';
+import { ThemeRibbons } from './ThemeRibbons';
 import './site.css';
 
 const sans = Outfit({ subsets: ['latin'], variable: '--font-sans', display: 'swap' });
 const display = Syne({ subsets: ['latin'], variable: '--font-display', display: 'swap' });
 const mono = IBM_Plex_Mono({ subsets: ['latin'], weight: '400', variable: '--font-mono', display: 'swap', preload: false });
 
-// Runs before first paint, so the chosen theme never flashes.
-const themeScript = `try{var t=localStorage.getItem('theme');document.documentElement.dataset.theme=t==='dark'||t==='light'?t:matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'}catch(e){}`;
+// Runs before first paint: defaults to dark mode and resets homepage reloads to #home.
+const bootScript = `try{var d=document.documentElement,t=localStorage.getItem('theme');d.dataset.theme=t==='light'?'light':'dark';var nav=performance.getEntriesByType&&performance.getEntriesByType('navigation')[0];if(location.pathname==='/'&&nav&&nav.type==='reload'){if('scrollRestoration' in history)history.scrollRestoration='manual';if(location.hash)history.replaceState(null,'','/');window.scrollTo(0,0);}}catch(e){}`;
 
 /** The whole public document: used by the site layout and by the 404 page. */
 export function SiteShell({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" data-theme="light" className={`${sans.variable} ${display.variable} ${mono.variable}`} suppressHydrationWarning>
+    <html lang="en" data-theme="dark" className={`${sans.variable} ${display.variable} ${mono.variable}`} suppressHydrationWarning>
       <body>
-        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+        <script dangerouslySetInnerHTML={{ __html: bootScript }} />
+        <ThemeRibbons />
         <ScrollEffects />
         <a className="skip-link" href="#main">Skip to content</a>
         <header className="header">

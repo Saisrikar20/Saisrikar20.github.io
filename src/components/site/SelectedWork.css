@@ -1,0 +1,286 @@
+/* Tier 1: Editorial 2-column Bento Cards */
+.work-bento {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+.work-bento-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.72rem;
+  padding: 1.25rem 1.4rem;
+}
+
+.work-bento-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.85rem;
+}
+
+.work-bento-identity {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.8rem;
+  min-width: 0;
+}
+
+.work-bento-icon {
+  flex: none;
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: rgba(var(--accent-rgb), 0.12);
+  border: 1px solid rgba(var(--accent-rgb), 0.24);
+  color: var(--accent);
+  transition: transform 280ms var(--ease), background-color 260ms var(--ease), border-color 260ms var(--ease);
+}
+
+.work-bento-titles {
+  min-width: 0;
+}
+
+.work-bento-titles h3 {
+  font-size: clamp(1.1875rem, 1rem + 0.45vw, 1.4rem);
+  line-height: 1.22;
+  transition: color 200ms var(--ease);
+}
+
+.work-bento-tagline {
+  margin-top: 0.18rem;
+  color: var(--muted);
+  font-size: 0.85rem;
+  line-height: 1.38;
+}
+
+.work-bento-num {
+  flex: none;
+  font: 500 0.8125rem/1.4 var(--mono);
+  color: var(--muted);
+  transition: color 220ms var(--ease);
+}
+
+.work-bento-desc {
+  color: var(--muted);
+  font-size: 0.9375rem;
+  line-height: 1.5;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.work-bento-foot {
+  margin-top: auto;
+  padding-top: 0.3rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.65rem 1rem;
+}
+
+.work-pills {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem;
+  min-width: 0;
+}
+
+.work-pill {
+  font: 400 0.72rem/1.2 var(--mono);
+  color: var(--muted);
+  padding: 0.24rem 0.52rem;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: var(--bg);
+  white-space: nowrap;
+}
+
+.work-pill-more {
+  color: var(--accent);
+  border-color: rgba(var(--accent-rgb), 0.28);
+  background: rgba(var(--accent-rgb), 0.08);
+}
+
+.work-bento-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-left: auto;
+}
+
+.work-action-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.26rem;
+  font: 500 0.84rem/1 var(--display);
+  color: var(--text);
+  padding: 0.36rem 0.74rem;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: var(--bg);
+  white-space: nowrap;
+  transition: color 200ms var(--ease), border-color 220ms var(--ease), background-color 220ms var(--ease);
+}
+
+.work-action-pill svg {
+  transition: transform 240ms var(--ease);
+}
+
+/* Tier 2: Compact 2-column hairline ledger */
+.work-tier2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: 1.75rem;
+  border-top: 1px solid var(--line);
+}
+
+.work-tier2-row {
+  display: grid;
+  grid-template-columns: 2rem minmax(0, 1fr);
+  gap: 0.65rem;
+  align-items: start;
+  padding: 0.72rem 0.35rem;
+  border-bottom: 1px solid var(--line);
+  transition: background-color 240ms var(--ease), padding-inline 240ms var(--ease);
+}
+
+.work-tier2-num {
+  font: 500 0.78rem/1.6 var(--mono);
+  color: var(--muted);
+  transition: color 220ms var(--ease);
+}
+
+.work-tier2-main {
+  display: grid;
+  gap: 0.32rem;
+  min-width: 0;
+}
+
+.work-tier2-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.work-tier2-title-wrap {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.55rem;
+  min-width: 0;
+}
+
+.work-tier2-icon {
+  flex: none;
+  padding-top: 0.12rem;
+  color: var(--muted);
+  transition: color 220ms var(--ease), transform 260ms var(--ease);
+}
+
+.work-tier2-titles {
+  min-width: 0;
+}
+
+.work-tier2-titles h3 {
+  font-size: 1.0625rem;
+  line-height: 1.25;
+  transition: color 200ms var(--ease);
+}
+
+.work-tier2-tagline {
+  margin-top: 0.1rem;
+  color: var(--muted);
+  font-size: 0.8rem;
+  line-height: 1.35;
+}
+
+.work-tier2-actions {
+  min-width: 0;
+  gap: 0.85rem;
+  padding-top: 0.05rem;
+}
+
+.work-tier2-desc {
+  color: var(--muted);
+  font-size: 0.875rem;
+  line-height: 1.45;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .work-bento-card:hover .work-bento-num,
+  .work-bento-card:hover .work-bento-titles h3 {
+    color: var(--accent);
+  }
+
+  .work-bento-card:hover .work-bento-icon {
+    transform: scale(1.06);
+    background: rgba(var(--accent-rgb), 0.18);
+    border-color: rgba(var(--accent-rgb), 0.4);
+  }
+
+  .work-action-pill:hover {
+    color: var(--accent);
+    border-color: rgba(var(--accent-rgb), 0.45);
+    background: rgba(var(--accent-rgb), 0.08);
+  }
+
+  .work-action-pill:hover svg {
+    transform: translate(2px, -2px);
+  }
+
+  .work-tier2-row:hover {
+    padding-inline: 0.65rem;
+    background: color-mix(in srgb, var(--soft) 55%, transparent);
+  }
+
+  .work-tier2-row:hover .work-tier2-num,
+  .work-tier2-row:hover .work-tier2-titles h3,
+  .work-tier2-row:hover .work-tier2-icon {
+    color: var(--accent);
+  }
+
+  .work-tier2-row:hover .work-tier2-icon {
+    transform: scale(1.08) rotate(-4deg);
+  }
+}
+
+@media (max-width: 900px) {
+  .work-bento {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .work-tier2 {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 599px) {
+  .work-bento-card {
+    padding: 1.05rem 1.1rem;
+  }
+
+  .work-bento-foot {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .work-bento-actions {
+    margin-left: 0;
+  }
+
+  .work-tier2-head {
+    flex-wrap: wrap;
+    gap: 0.45rem 0.75rem;
+  }
+}

@@ -1,0 +1,35 @@
+.stroke-text {
+  position: relative;
+  display: inline-block;
+  max-width: 100%;
+  line-height: 1;
+  vertical-align: baseline;
+  margin-block: -0.08em;
+}
+
+.stroke-text--hover {
+  cursor: pointer;
+}
+
+.stroke-text__svg {
+  display: block;
+  width: calc((var(--stroke-text-w, 480) / var(--stroke-text-fs, 100)) * 1em);
+  max-width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.stroke-text__stroke,
+.stroke-text__fill {
+  paint-order: stroke fill;
+  font-variant-numeric: lining-nums;
+}
+
+.stroke-hero-line {
+  display: block;
+}
+
+.stroke-inline {
+  display: inline-block;
+  max-width: 100%;
+}

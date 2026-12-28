@@ -2,12 +2,22 @@ import React from 'react';
 import type { Metadata } from 'next';
 import { getAbout, getBadges, getCertifications, getEducation, getExperience, getProjects, getSettings, getSkills } from '@/lib/keystatic';
 import { openGraph, SITE_DESCRIPTION, SITE_NAME, SITE_URL } from '@/lib/site';
-import { Award, Code2, FileText, Mail, Shield } from 'lucide-react';
-import { GithubIcon, InstagramIcon, LinkedinIcon, XIcon } from '@/components/ui/BrandIcons';
+import { FileText } from 'lucide-react';
+import {
+  CredlyIcon,
+  GithubIcon,
+  InstagramIcon,
+  LeetCodeIcon,
+  LinkedinIcon,
+  TryHackMeIcon,
+  XIcon,
+} from '@/components/ui/BrandIcons';
 import { SkillSphere } from '@/components/site/SkillSphere';
 import { BadgeRow } from '@/components/site/BadgeRow';
 import { BadgeShowcase } from '@/components/site/BadgeShowcase';
 import { SelectedWork } from '@/components/site/SelectedWork';
+import StrokeText from '@/components/site/StrokeText';
+import GlassIcons from '@/components/site/GlassIcons';
 import { JsonLd } from '@/components/site/JsonLd';
 import { ArrowRight, ArrowUpRight } from '@/components/site/icons';
 
@@ -66,15 +76,6 @@ const Out = ({ href, children }: { href: string; children: React.ReactNode }) =>
   </a>
 );
 
-/** Each word comes into focus once, one after the other. */
-function Words({ text, from = 0 }: { text: string; from?: number }) {
-  return text.split(' ').map((w, i) => (
-    <React.Fragment key={i}>
-      <span className="word" style={{ '--i': from + i } as React.CSSProperties}>{w}</span>{' '}
-    </React.Fragment>
-  ));
-}
-
 export default async function HomePage() {
   const [projects, skills, experience, education, certs, badges, about, settings] = await Promise.all([
     getProjects(),
@@ -90,7 +91,7 @@ export default async function HomePage() {
   // The name in the heading carries the one accent colour.
   const [greeting, name] = settings.heroHeading.split(/(?=Sai Srikar)/);
   const visibleCerts = certs.filter(({ slug }) => !BADGE_CERT_SLUGS.has(slug));
-  // Ordered newest (left) -> oldest (right) along the landscape branching trunk.
+  // Ordered oldest (left) -> newest (right) along the landscape branching trunk.
   const timelineNodes = [
     ...experience.map(({ slug, entry: e }) => ({
       slug,
@@ -112,15 +113,15 @@ export default async function HomePage() {
       score: e.score,
       description: e.description,
     })),
-  ];
+  ].reverse();
   const social = [
-    { label: 'GitHub', url: settings.githubUrl, handle: '@Saisrikar20', icon: <GithubIcon size={20} /> },
-    { label: 'LinkedIn', url: settings.linkedinUrl, handle: 'Sai Srikar B', icon: <LinkedinIcon size={20} /> },
-    { label: 'Credly', url: settings.credlyUrl, handle: `${badges.length} cloud badges`, icon: <Award size={20} strokeWidth={1.75} /> },
-    { label: 'LeetCode', url: 'https://leetcode.com/u/saisrikar07/', handle: '@saisrikar07', icon: <Code2 size={20} strokeWidth={1.75} /> },
-    { label: 'TryHackMe', url: 'https://tryhackme.com/p/saisrikar', handle: 'saisrikar', icon: <Shield size={20} strokeWidth={1.75} /> },
-    { label: 'X', url: settings.xUrl, handle: '@saisrikar07', icon: <XIcon size={18} /> },
-    { label: 'Instagram', url: settings.instagramUrl, handle: '@__saisrikar__', icon: <InstagramIcon size={20} /> },
+    { label: 'GitHub', url: settings.githubUrl, handle: '@Saisrikar20', color: '#6e7681', icon: <GithubIcon size={28} /> },
+    { label: 'LinkedIn', url: settings.linkedinUrl, handle: 'Sai Srikar B', color: '#0a66c2', icon: <LinkedinIcon size={28} /> },
+    { label: 'Credly', url: settings.credlyUrl, handle: `${badges.length} cloud badges`, color: '#ff6b00', icon: <CredlyIcon size={28} /> },
+    { label: 'LeetCode', url: 'https://leetcode.com/u/saisrikar07/', handle: '@saisrikar07', color: '#ffa116', icon: <LeetCodeIcon size={26} /> },
+    { label: 'TryHackMe', url: 'https://tryhackme.com/p/saisrikar', handle: 'saisrikar', color: '#c11111', icon: <TryHackMeIcon size={28} /> },
+    { label: 'X', url: settings.xUrl, handle: '@saisrikar07', color: '#71717a', icon: <XIcon size={24} /> },
+    { label: 'Instagram', url: settings.instagramUrl, handle: '@__saisrikar__', color: '#e1306c', icon: <InstagramIcon size={28} /> },
   ].filter((item) => Boolean(item.url));
 
   return (
@@ -138,8 +139,36 @@ export default async function HomePage() {
       <section id="home" className="hero">
         <div className="wrap hero-main">
           <h1>
-            <Words text={greeting.trim()} />
-            {name && <span className="accent"><Words text={name} from={2} /></span>}
+            <StrokeText
+              text={greeting.trim()}
+              className="stroke-hero-line"
+              strokeColor="var(--accent)"
+              fillColor="var(--text)"
+              strokeWidth={1.35}
+              drawDuration={1.1}
+              fillDelay={0.08}
+              stagger={0.045}
+              shadow
+              shadowColor="var(--accent)"
+              hoverRedraw
+            />
+            {name && (
+              <span className="accent stroke-hero-line">
+                <StrokeText
+                  text={name}
+                  strokeColor="var(--accent)"
+                  fillColor="var(--accent)"
+                  strokeWidth={1.4}
+                  drawDuration={1.25}
+                  fillDelay={0.12}
+                  initialDelay={0.18}
+                  stagger={0.045}
+                  shadow
+                  shadowColor="var(--accent)"
+                  hoverRedraw
+                />
+              </span>
+            )}
           </h1>
           <p className="lead hero-enter" style={{ '--d': '280ms' } as React.CSSProperties}>
             {settings.heroSubtitle}
@@ -180,14 +209,31 @@ export default async function HomePage() {
             <div className="about-left-top">
               <span className="about-kicker">{about.headline}</span>
               <h2 className="about-manifesto">
-                I like to know what happens <span className="accent">underneath.</span>
+                I like to know what happens{' '}
+                <span className="accent stroke-hero-line">
+                  <StrokeText
+                    text="underneath."
+                    trigger="scroll"
+                    strokeColor="var(--accent)"
+                    fillColor="var(--accent)"
+                    strokeWidth={1.45}
+                    drawDuration={0.85}
+                    fillDelay={0.05}
+                    letterSpacing={-3.5}
+                    hoverRedraw
+                  />
+                </span>
               </h2>
               <p className="about-lead">{about.paragraph1}</p>
               <p className="about-note">{about.paragraph2.replace('I like to know what happens underneath. ', '')}</p>
             </div>
 
             <div className="about-left-foot">
-              <p className="about-meta-line">Chennai, India &middot; Class of 2029 &middot; Cybersecurity Honours</p>
+              <dl className="about-facts">
+                <div className="surface-card"><dt>Based in</dt><dd>Chennai, India</dd></div>
+                <div className="surface-card"><dt>Graduating</dt><dd>2029</dd></div>
+                <div className="surface-card"><dt>Honours</dt><dd>Cybersecurity</dd></div>
+              </dl>
               {about.learning && (
                 <p className="about-learning">
                   <i className="branch-live-dot" aria-hidden="true" />
@@ -281,16 +327,27 @@ export default async function HomePage() {
         <div className="contact-hero">
           <h2>
             Let&apos;s build something
-            <span className="accent">together.</span>
+            <span className="accent stroke-hero-line">
+              <StrokeText
+                text="together."
+                trigger="scroll"
+                strokeColor="var(--accent)"
+                fillColor="var(--accent)"
+                strokeWidth={1.4}
+                drawDuration={1.15}
+                fillDelay={0.1}
+                letterSpacing={-4}
+                shadow
+                shadowColor="var(--accent)"
+                hoverRedraw
+              />
+            </span>
           </h2>
           <p className="contact-sub">
             Open to AI &amp; ML engineering collaborations, security-focused systems projects, and research opportunities.
           </p>
           <div className="contact-email-row">
             <a href={`mailto:${settings.email}`} className="contact-email-link">
-              <span className="contact-mail-badge" aria-hidden="true">
-                <Mail size={20} strokeWidth={1.75} />
-              </span>
               <span className="email">{settings.email}</span>
             </a>
             <span className="contact-divider" aria-hidden="true" />
@@ -300,20 +357,36 @@ export default async function HomePage() {
           </div>
         </div>
 
-        <ul className="contact-grid">
-          {social.map(({ label, url, handle, icon }) => (
-            <li key={label}>
-              <a href={url} target="_blank" rel="noopener noreferrer" className="surface-card contact-tile">
-                <span className="contact-tile-icon" aria-hidden="true">{icon}</span>
-                <div className="contact-tile-copy">
-                  <strong>{label}</strong>
-                  <span>{handle}</span>
-                </div>
-                <ArrowUpRight />
-              </a>
-            </li>
-          ))}
-        </ul>
+        <div className="contact-glass-wrap">
+          <GlassIcons
+            items={social.map(({ label, url, handle, color, icon }) => ({
+              label,
+              handle,
+              href: url,
+              color,
+              icon,
+            }))}
+            size={82}
+            gap={66}
+            roundness={0.6}
+            refraction={0.8}
+            bevel={0.6}
+            dispersion={0}
+            frost={0.2}
+            shine={0.85}
+            tint="#dfdfdf"
+            tintOpacity={0.2}
+            iconColor="#ffffff"
+            plate="tilt"
+            tilt={30}
+            spread={0.5}
+            hover="press"
+            parallax={1}
+            labels="hover"
+            intro
+            theme="auto"
+          />
+        </div>
       </section>
     </>
   );
