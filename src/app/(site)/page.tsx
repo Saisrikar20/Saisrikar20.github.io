@@ -297,7 +297,10 @@ export default async function HomePage() {
                 </span>
               </h2>
               <p className="about-lead">{about.paragraph1}</p>
-              <p className="about-note">{about.paragraph2.replace('I like to know what happens underneath. ', '')}</p>
+              {(() => {
+                const aboutNote = about.paragraph2.replace(/^I like to know what happens underneath\.?\s*/i, '').trim();
+                return aboutNote ? <p className="about-note">{aboutNote}</p> : null;
+              })()}
             </div>
 
             <div className="about-left-foot">
