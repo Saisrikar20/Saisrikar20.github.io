@@ -1,7 +1,7 @@
 export const SITE_URL = 'https://www.saisrikar.in';
 export const SITE_NAME = 'Sai Srikar';
 export const SITE_DESCRIPTION =
-  'Sai Srikar is an AI & Data Science undergraduate in Chennai who builds document search on local models, defences for LLM apps and native desktop tools.';
+  'Sai Srikar is an AI & Data Science student engineering local-first AI, LLM defences, and applied ML systems.';
 
 export const OG_IMAGE = { url: '/og.png', width: 1200, height: 630, alt: 'Sai Srikar, AI & Data Science undergraduate' };
 
