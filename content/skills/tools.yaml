@@ -1,13 +1,11 @@
 category: Tools & Data Platforms
 skills:
   - Snowflake
+  - Azure
   - PostgreSQL
   - SQLite
   - ChromaDB
   - Ollama
-  - Docling
   - Docker
-  - Playwright
-  - Git
-  - Linux
-order: 4
+  - Bash
+order: 3

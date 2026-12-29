@@ -1,42 +1,43 @@
 import type { Metadata } from 'next';
-import Script from 'next/script';
-import { CustomCursor } from '@/components/ui/CustomCursor';
+import { IBM_Plex_Mono, Outfit, Syne } from 'next/font/google';
+import { ThemeRibbons } from '@/components/site/ThemeRibbons';
 import './admin.css';
+
+const sans = Outfit({ subsets: ['latin'], variable: '--font-sans', display: 'swap' });
+const display = Syne({ subsets: ['latin'], variable: '--font-display', display: 'swap' });
+const mono = IBM_Plex_Mono({ subsets: ['latin'], weight: ['400', '500', '600'], variable: '--font-mono', display: 'swap', preload: false });
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://www.saisrikar.in'),
-  title: 'Sai Srikar | AI & Data Science Web Portfolio',
-  description:
-    'Portfolio of Sai Srikar, AI & Data Science student at Rajalakshmi Engineering College specializing in Cybersecurity.',
+  title: 'Admin Control Center · Sai Srikar',
+  description: 'Private analytics and content control portal for Sai Srikar portfolio.',
   icons: {
     icon: '/favicon.svg',
   },
+  robots: {
+    index: false,
+    follow: false,
+  },
 };
 
-// Own root layout: the admin portal keeps the legacy stylesheet, isolated from the public site.
+const bootScript = `try{var d=document.documentElement,t=localStorage.getItem('theme');d.dataset.theme=t==='light'?'light':'dark';}catch(e){}`;
+
 export default function AdminLayout({
   children,
 }: {
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" data-theme="light">
-      <head>
-        <meta name="theme-color" content="#F9FAFB" id="theme-color-meta" />
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
-        <link
-          href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=Outfit:wght@300;400;500;600&family=Syne:wght@500;600;700;800&display=swap"
-          rel="stylesheet"
-        />
-        <link rel="stylesheet" href="/style.css" />
-        <link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet" />
-        <script src="https://unpkg.com/lucide@latest"></script>
-      </head>
+    <html
+      lang="en"
+      data-theme="dark"
+      className={`${sans.variable} ${display.variable} ${mono.variable}`}
+      suppressHydrationWarning
+    >
       <body>
-        <CustomCursor />
-        {children}
-        <Script src="/script.js" strategy="lazyOnload" />
+        <script dangerouslySetInnerHTML={{ __html: bootScript }} />
+        <ThemeRibbons />
+        <div className="admin-root-layer">{children}</div>
       </body>
     </html>
   );

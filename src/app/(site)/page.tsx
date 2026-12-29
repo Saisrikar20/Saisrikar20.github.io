@@ -8,7 +8,6 @@ import {
   GithubIcon,
   LeetCodeIcon,
   LinkedinIcon,
-  TryHackMeIcon,
   XIcon,
 } from '@/components/ui/BrandIcons';
 import { SkillSphere } from '@/components/site/SkillSphere';
@@ -86,7 +85,7 @@ function issuerGroupFor(issuer: string): CredentialItem['issuerGroup'] {
   if (s.includes('ibm')) return 'IBM';
   if (s.includes('snowflake')) return 'Snowflake';
   if (s.includes('linkedin')) return 'LinkedIn';
-  return 'Cisco & Security';
+  return 'Cisco & Other';
 }
 
 export default async function HomePage() {
@@ -193,7 +192,6 @@ export default async function HomePage() {
     { label: 'LinkedIn', url: settings.linkedinUrl, handle: 'Sai Srikar B', color: '#0a66c2', icon: <LinkedinIcon size={28} /> },
     { label: 'Credly', url: settings.credlyUrl, handle: `${badges.length} cloud badges`, color: '#ff6b00', icon: <CredlyIcon size={28} /> },
     { label: 'LeetCode', url: 'https://leetcode.com/u/saisrikar07/', handle: '@saisrikar07', color: '#ffa116', icon: <LeetCodeIcon size={26} /> },
-    { label: 'TryHackMe', url: 'https://tryhackme.com/p/saisrikar', handle: 'saisrikar', color: '#c11111', icon: <TryHackMeIcon size={28} /> },
     { label: 'X', url: settings.xUrl, handle: '@saisrikar07', color: '#71717a', icon: <XIcon size={24} /> },
   ].filter((item) => Boolean(item.url));
 
@@ -248,12 +246,14 @@ export default async function HomePage() {
             <a href="#work" className="button">
               View my work <ArrowRight />
             </a>
-            <a href="/resume.pdf" target="_blank" className="link">
-              <FileText size={18} strokeWidth={1.75} aria-hidden="true" /> Resume <ArrowUpRight />
-            </a>
-            <a href={settings.githubUrl} target="_blank" rel="noopener noreferrer" className="link muted">
-              <GithubIcon size={18} /> GitHub <ArrowUpRight />
-            </a>
+            <div className="actions-secondary">
+              <a href="/resume.pdf" target="_blank" className="link">
+                <FileText size={18} strokeWidth={1.75} aria-hidden="true" /> Resume <ArrowUpRight />
+              </a>
+              <a href={settings.githubUrl} target="_blank" rel="noopener noreferrer" className="link muted">
+                <GithubIcon size={18} /> GitHub <ArrowUpRight />
+              </a>
+            </div>
           </div>
         </div>
       </section>
@@ -357,7 +357,7 @@ export default async function HomePage() {
             </span>
           </h2>
           <p className="contact-sub">
-            Open to AI &amp; ML engineering collaborations, security-focused systems projects, and research opportunities.
+            Open to AI &amp; ML engineering collaborations, applied systems projects, and research opportunities.
           </p>
           <div className="contact-email-row">
             <a href={`mailto:${settings.email}`} className="contact-email-link">

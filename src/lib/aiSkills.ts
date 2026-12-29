@@ -1,6 +1,7 @@
-/** Curated AI/ML & data stack shown by default in the skill globe and `skills --ai`. */
+/** Curated AI/ML & data stack shown by default in the skill stack and `skills --ai`. */
 export const AI_RELEVANT_SKILLS = new Set([
   'Python',
+  'R',
   'SQL',
   'PyTorch',
   'Scikit-learn',
@@ -14,11 +15,8 @@ export const AI_RELEVANT_SKILLS = new Set([
   'Pandas',
   'Polars',
   'Matplotlib',
-  'Vertex AI & Gemini API',
-  'Prompt Defense',
-  'Air-Gapped RAG',
   'ChromaDB',
   'Ollama',
-  'Docling',
   'Snowflake',
+  'Azure',
 ]);

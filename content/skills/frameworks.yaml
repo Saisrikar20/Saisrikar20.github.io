@@ -3,7 +3,6 @@ skills:
   - Next.js
   - React
   - FastAPI
-  - Flask
   - Streamlit
   - Tailwind CSS
   - PyTorch
@@ -16,6 +15,5 @@ skills:
   - Pandas
   - Polars
   - Matplotlib
-  - egui
   - Vite
 order: 2

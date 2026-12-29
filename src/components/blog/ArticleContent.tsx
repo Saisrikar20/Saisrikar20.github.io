@@ -1,5 +1,6 @@
 import React from 'react';
 import Markdoc, { Tag, type Config, type Node } from '@markdoc/markdoc';
+import { nodePlainText, slugifyHeading } from '@/lib/notes';
 import { CopyButton } from './CopyButton';
 
 const CodeBlock = ({ language, content }: { language?: string; content: string }) => (
@@ -28,8 +29,15 @@ export function ArticleContent({ contentNode: raw }: { contentNode: unknown }) {
     nodes: {
       heading: {
         attributes: { level: { type: Number, required: true } },
-        transform: (node, cfg) =>
-          new Tag(`h${Math.min(6, node.attributes.level + shift)}`, {}, node.transformChildren(cfg)),
+        transform: (node, cfg) => {
+          const text = nodePlainText(node).trim();
+          const id = slugifyHeading(text) || undefined;
+          return new Tag(
+            `h${Math.min(6, node.attributes.level + shift)}`,
+            id ? { id } : {},
+            node.transformChildren(cfg),
+          );
+        },
       },
       fence: {
         render: 'CodeBlock',

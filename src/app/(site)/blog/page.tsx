@@ -1,10 +1,11 @@
 import React from 'react';
 import type { Metadata } from 'next';
-import { NoteList } from '@/components/site/NoteList';
+import { BlogShowcase, type BlogCardItem } from '@/components/blog/BlogShowcase';
 import { NewsletterBox } from '@/components/blog/NewsletterBox';
-import { getSettings } from '@/lib/keystatic';
+import { getSettings, getSortedPosts } from '@/lib/keystatic';
 import { newsletterEnabled } from '@/lib/newsletter';
-import { openGraph } from '@/lib/site';
+import { formatDate, readingTime } from '@/lib/notes';
+import { NOTE_CATEGORIES, openGraph } from '@/lib/site';
 
 export const metadata: Metadata = {
   title: 'Blog',
@@ -14,14 +15,25 @@ export const metadata: Metadata = {
 };
 
 export default async function NotesPage() {
-  const settings = await getSettings();
+  const [settings, posts] = await Promise.all([getSettings(), getSortedPosts()]);
+  const times = await Promise.all(posts.map((p) => readingTime(p.slug)));
+
+  const serialized: BlogCardItem[] = posts.map((p, i) => ({
+    slug: p.slug,
+    title: p.entry.title,
+    summary: p.entry.summary,
+    publishedAt: p.entry.publishedAt ?? null,
+    formattedDate: p.entry.publishedAt ? formatDate(p.entry.publishedAt) : null,
+    category: p.entry.category,
+    categoryLabel: NOTE_CATEGORIES[p.entry.category] ?? p.entry.category,
+    tags: [...(p.entry.tags ?? [])],
+    minutes: times[i],
+    coverImage: p.entry.coverImage ?? null,
+  }));
+
   return (
-    <div className="wrap page">
-      <header className="page-head">
-        <h1>Blog</h1>
-        <p>Machine learning, AI engineering, data and systems. Written while I work things out.</p>
-      </header>
-      <NoteList heading="h2" githubUrl={settings.githubUrl} />
+    <div className="wrap blog-page">
+      <BlogShowcase posts={serialized} githubUrl={settings.githubUrl} />
       {newsletterEnabled && <NewsletterBox />}
     </div>
   );

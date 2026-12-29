@@ -3,7 +3,7 @@
 import React, { useRef } from 'react';
 
 type SpotlightCardProps = React.HTMLAttributes<HTMLElement> & {
-  as?: 'article' | 'div' | 'section' | 'li';
+  as?: 'article' | 'div' | 'section' | 'li' | 'footer';
   spotlightColor?: string;
 };
 

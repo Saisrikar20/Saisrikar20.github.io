@@ -310,7 +310,47 @@ export function ScrollEffects() {
     const modalObserver = new MutationObserver(syncModalLock);
     modalObserver.observe(document.body, { childList: true, subtree: true });
 
+    const refreshTimers: number[] = [];
+    const onWorkMoreToggle = (e: Event) => {
+      const detail = (e as CustomEvent<{ expanded?: boolean; el?: HTMLElement | null }>).detail;
+      refreshTimers.forEach((id) => window.clearTimeout(id));
+      refreshTimers.length = 0;
+
+      const syncScroll = () => {
+        lenis?.resize();
+        ScrollTrigger.refresh();
+      };
+      syncScroll();
+
+      refreshTimers.push(window.setTimeout(syncScroll, 240));
+      refreshTimers.push(
+        window.setTimeout(() => {
+          syncScroll();
+          if (detail?.expanded && detail.el) {
+            const rect = detail.el.getBoundingClientRect();
+            const vh = window.innerHeight;
+            if (rect.bottom > vh - 24) {
+              const workSec = document.getElementById('work');
+              const curY = lenis?.scroll ?? window.scrollY;
+              const overflow = rect.bottom - (vh - 24);
+              const maxShift = workSec ? Math.max(0, workSec.offsetTop + workSec.offsetHeight - vh - curY) : overflow;
+              const target = curY + Math.min(overflow, maxShift);
+              if (lenis && !reduced) {
+                lockedUntil = performance.now() + 720;
+                lenis.scrollTo(target, { duration: 0.72, easing: easeOutExpo, force: true });
+              } else {
+                window.scrollTo({ top: target, behavior: 'smooth' });
+              }
+            }
+          }
+        }, 470),
+      );
+    };
+    window.addEventListener('work-more-toggle', onWorkMoreToggle);
+
     return () => {
+      refreshTimers.forEach((id) => window.clearTimeout(id));
+      window.removeEventListener('work-more-toggle', onWorkMoreToggle);
       modalObserver.disconnect();
       if (tickerFn) gsap.ticker.remove(tickerFn);
       lenis?.destroy();

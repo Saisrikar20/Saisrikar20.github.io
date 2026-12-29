@@ -17,7 +17,7 @@ export type CredentialItem = {
   kind: 'certificate' | 'badge';
   title: string;
   issuer: string;
-  issuerGroup: 'Google' | 'IBM' | 'Snowflake' | 'LinkedIn' | 'Cisco & Security';
+  issuerGroup: 'Google' | 'IBM' | 'Snowflake' | 'LinkedIn' | 'Cisco & Other';
   date: string;
   description?: string;
   image?: string;
@@ -77,7 +77,7 @@ function IssuerLogo({ issuer, size = 16 }: { issuer: string; size?: number }) {
 const KIND_TABS = ['All', 'Certificates', 'Badges'] as const;
 type KindTab = (typeof KIND_TABS)[number];
 
-const ISSUER_CHIPS = ['All', 'Google', 'IBM', 'Snowflake', 'LinkedIn', 'Cisco & Security'] as const;
+const ISSUER_CHIPS = ['All', 'Google', 'IBM', 'Snowflake', 'LinkedIn', 'Cisco & Other'] as const;
 type IssuerChip = (typeof ISSUER_CHIPS)[number];
 
 /** Top 3 ReactBits SpotlightCard credentials + compact glass pill + centered Master-Detail ReactBits Popup. */
@@ -164,7 +164,7 @@ export function CertificateShowcase({
       'IBM',
       'Snowflake',
       'LinkedIn',
-      'Cisco & Security',
+      'Cisco & Other',
     ];
     return order
       .map((grp) => ({
